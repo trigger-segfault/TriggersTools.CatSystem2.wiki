@@ -51,3 +51,17 @@ Decompiling not guaranteed to be fully deciphered, need to play around with cust
 |--:|:--|:--|
 |`ushort`|Type|Action performed by the line|
 |*null-terminated string*|Content|Content of the line|
+
+## LineTypes
+
+*(There may be more unknown values that are not listed here)*
+
+|Name|Value|Description|
+|--:|:--|:--|
+|Input|`0x0201`|Wait for input after message|
+|Page|`0x0301`|Novel page break and wait for input after message|
+|Message|`0x2001`|Display a message|
+|Name|`0x2101`|Set speaker of the message|
+|Command|`0x3001`|Perform any other command|
+||||
+|Input Flag|`0x0200`|Any type with this flag is treated as input|
