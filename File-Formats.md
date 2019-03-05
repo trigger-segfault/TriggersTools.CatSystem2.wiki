@@ -1,12 +1,12 @@
 
 |Wiki Page|Extensions|Description
 |:--|:--|:--|
-|[[Kifint (.int)]]|`.int`|Archives for all CatSystem2 files of a specific type|
-|[[Hg3Image (.hg2, .hg3)]]|`.hg2`, `.hg3`|Images with position info and multiple frames|
-|[[Animation (.anm)]]|`.anm`|Animation script for Images with multiple frames|
-|[[SceneScript (.cst)]]|`.cst`|Message scene script|
-|[[ScreenScript (.fes)]]|`.fes`|Screen/menu script|
-|[[ZtPackage (.zt)]]|`.zt`|Packaged file that can be exported|
+|[[Kifint]]|`.int`|Archives for all CatSystem2 files of a specific type|
+|[[Hg3Image]]|`.hg2`, `.hg3`|Images with position info and multiple frames|
+|[[Animation]]|`.anm`|Animation script for Images with multiple frames|
+|[[SceneScript]]|`.cst`|Message scene script|
+|[[ScreenScript]]|`.fes`|Screen/menu script|
+|[[ZtPackage]]|`.zt`|Packaged file that can be exported|
 <!--
 |Wiki Page|Class|Extensions|Description
 |:--|:--|:--|:--|
