@@ -9,7 +9,7 @@ Decompiling not guaranteed to be fully deciphered, need to play around with cust
 |`char[8]`|"CatScene"|File Signature|
 |`uint32`|CompressedSize|Compressed size of ScriptData|
 |`uint32`|DecompressedSize|Decompressed size of ScriptData|
-|*byte[CompressedSize]*|ScriptData|The zlib compressed contents of the scene script|
+|*byte[CompressedSize]*|ScriptData|Zlib-compressed scene script contents|
 
 ## ScriptData Structure
 
@@ -54,7 +54,7 @@ The string table for script lines. Each line has a type that determines what it 
 |Data Type|Value|Description|
 |--:|:--|:--|
 |`uint16`|Type|Action performed by the line|
-|*null-terminated string*|Content|Content of the line|
+|*string*|Content|Content of the line|
 
 ## LineTypes
 
