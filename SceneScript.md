@@ -26,6 +26,8 @@ Decompiling not guaranteed to be fully deciphered, need to play around with cust
 
 ### Input Offset Table
 
+These values can be calculated programmatically and are not necessary to read when parsing the file. They mark the offsets and indexes of the script line after every `Input Flag` line and most likely aid the game engine in skipping.
+
 `N = InputCount`
 
 |Data Type|Value|Description|
@@ -43,6 +45,8 @@ Decompiling not guaranteed to be fully deciphered, need to play around with cust
 |`int`|Offset|Offset of to String n|
 
 ### String Table
+
+The string table for script lines. Each line has a type that determines what it does, and content that is either used to parse a command or display a message or name.
 
 `Position = sizeof(Header) + StringTable + Offsets[n]`<br/>
 `N = EntryCount`
