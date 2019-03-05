@@ -35,7 +35,7 @@ These values can be calculated programmatically and are not necessary to read wh
 |`uint32`|OffsetNext|Offset from Index to line after next input|
 |`uint32`|Index|Index of line after input|
 
-### String Offset Table
+### StringOffset Table
 
 `Position = sizeof(Header) + OffsetTable`<br/>
 `N = EntryCount`
@@ -48,7 +48,7 @@ These values can be calculated programmatically and are not necessary to read wh
 
 The string table for script lines. Each line has a type that determines what it does, and content that is either used to parse a command or display a message or name.
 
-`Position = sizeof(Header) + StringTable + Offsets[n]`<br/>
+`Position = sizeof(Header) + StringTable + StringOffsets[n]`<br/>
 `N = EntryCount`
 
 |Data Type|Value|Description|
@@ -68,4 +68,4 @@ The string table for script lines. Each line has a type that determines what it 
 |Name|`0x2101`|Set speaker of the message|
 |Command|`0x3001`|Perform any other command|
 ||||
-|Input Flag|`0x0200`|Any type with this flag is treated as input|
+|InputFlag|`0x0200`|Any type with this flag is treated as input|
