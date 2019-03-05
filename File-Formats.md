@@ -1,12 +1,13 @@
+Pages marked with **✓** next to them have at least some filled in documentation.
 
 |Wiki Page|Extensions|Description
 |:--|:--|:--|
 |[[Kifint]]|`.int`|Archives for all CatSystem2 files of a specific type|
 |[[Hg3Image]]|`.hg2`, `.hg3`|Images with position info and multiple frames|
 |[[Animation]]|`.anm`|Animation script for Images with multiple frames|
-|[[SceneScript]]|`.cst`|Message scene script|
+|[[SceneScript]] **✓**|`.cst`|Message scene script|
 |[[ScreenScript]]|`.fes`|Screen/menu script|
-|[[ZtPackage]]|`.zt`|Packaged file that can be exported|
+|[[ZtPackage]]|`.zt`|Packaged file that can be exported from in-game|
 <!--
 |Wiki Page|Class|Extensions|Description
 |:--|:--|:--|:--|
