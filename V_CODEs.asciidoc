@@ -2,7 +2,7 @@
 
 
 |Resource Type|Resource Name|
-|:--|:--|
+|---|---|
 |KEY\_CODE|KEY|
 |V\_CODE|DATA|
 |V\_CODE2|DATA|
