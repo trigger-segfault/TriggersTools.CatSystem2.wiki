@@ -7,9 +7,9 @@ Decompiling not guaranteed to be fully deciphered, need to play around with cust
 |Data Type|Value|Description|
 |--:|:--|:--|
 |`char[8]`|"CatScene"|File Signature|
-|`int`|CompressedSize|Compressed size of ScriptData|
-|`int`|DecompressedSize|Decompressed size of ScriptData|
-|*byte[CompressedSize]*|ScriptData|The contents of the scene script|
+|`uint32`|CompressedSize|Compressed size of ScriptData|
+|`uint32`|DecompressedSize|Decompressed size of ScriptData|
+|*byte[CompressedSize]*|ScriptData|The zlib compressed contents of the scene script|
 
 ## ScriptData Structure
 
@@ -17,10 +17,10 @@ Decompiling not guaranteed to be fully deciphered, need to play around with cust
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|`int`|ScriptLength|Size of ScriptData excluding `sizeof(Header)`|
-|`int`|InputCount|Number of Input Offsets|
-|`int`|OffsetTable|Offset to String Offset Table|
-|`int`|StringTable|Offset to String Table|
+|`uint32`|ScriptLength|Size of ScriptData excluding `sizeof(Header)`|
+|`uint32`|InputCount|Number of Input Offsets|
+|`uint32`|OffsetTable|Offset to String Offset Table|
+|`uint32`|StringTable|Offset to String Table|
 
 `EntryCount = (StringTable - OffsetTable) / 4`
 
@@ -32,8 +32,8 @@ These values can be calculated programmatically and are not necessary to read wh
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|`int`|OffsetNext|Offset from Index to line after next input|
-|`int`|Index|Index of line after input|
+|`uint32`|OffsetNext|Offset from Index to line after next input|
+|`uint32`|Index|Index of line after input|
 
 ### String Offset Table
 
@@ -42,7 +42,7 @@ These values can be calculated programmatically and are not necessary to read wh
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|`int`|Offset|Offset of to String n|
+|`uint32`|Offset|Offset of to String n|
 
 ### String Table
 
@@ -53,7 +53,7 @@ The string table for script lines. Each line has a type that determines what it 
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|`ushort`|Type|Action performed by the line|
+|`uint16`|Type|Action performed by the line|
 |*null-terminated string*|Content|Content of the line|
 
 ## LineTypes
