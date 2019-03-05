@@ -1,4 +1,4 @@
-Format fully deciphered, no unknown values!
+File Structure fully deciphered!
 
 Decompiling not guaranteed to be fully deciphered, need to play around with custom line type values.
 
