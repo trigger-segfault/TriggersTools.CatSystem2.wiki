@@ -41,7 +41,7 @@ KIFINT archives are usually not readable without decryption.
 
 ### Key: V\_CODE2
 
-The **V\_CODE2** resource can be extracted from the CatSystem2 executable using Windows API methods such as `LoadLibraryEx`, `FindResource`, `LoadResource`, `LockResource`, `SizeofResource`, and `FreeLibrary`. <sup>(These will not be linked to because Microsoft likes to change their URLs every year or so.)</sup>
+The **V\_CODE2** resource can be extracted from the CatSystem2 executable using Windows API methods such as `LoadLibraryEx`, `FindResource`, `LoadResource`, `LockResource`, `SizeofResource`, and `FreeLibrary`. *(These will not be linked to because Microsoft likes to change their URLs every year or so.)*
 
 **Note:** The executable used to launch the game may not be the *CatSystem2 executable*. Grisaia games often have a `.bin` file with the same name that is actually launched when running the executable. In this situation, the `.bin` file is the CatSystem2 executable with the **V\_CODE2** resource.
 
