@@ -1,0 +1,1 @@
+Format somewhat deciphered except for 1 unknown 4-byte value and 20 zero-bytes after the header.
