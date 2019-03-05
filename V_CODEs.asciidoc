@@ -1,7 +1,8 @@
 **V\_CODE**s are two codes contained within the CatSystem2 executable resources that are used as keys for decryption and encryption.
 
+
 |Resource Type|Resource Name|
 |:--|:--|
-|KEY_CODE|KEY|
+|KEY\_CODE|KEY|
 |V\_CODE|DATA|
 |V\_CODE2|DATA|
