@@ -36,6 +36,7 @@ string DecryptVCode(byte[] vcode, byte[] keyCode) {
 
     blowfish.Decrypt(vcodeBuffer);
 
+    // Shorten the string if there is a null-terminator.
     int index = Array.IndexOf(vcodeBuffer, 0);
     return Encoding.ASCII.GetString(vcodeBuffer, 0, (index != -1 ? index : vcodeBuffer.Length));
 }
