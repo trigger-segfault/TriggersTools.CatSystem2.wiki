@@ -1,6 +1,6 @@
 ## File Formats
 
-Pages marked with **✓** next to them have at least some filled in documentation.
+Pages marked with **✓** next to them have had the known extent of their file structure fully documented.
 
 |Wiki Page|Extensions|Description
 |:--|:--|:--|
@@ -9,11 +9,11 @@ Pages marked with **✓** next to them have at least some filled in documentatio
 |[[Animation]]|`.anm`|Animation script for Images with multiple frames|
 |[[SceneScript]] **✓**|`.cst`|Message scene script|
 |[[ScreenScript]] **✓**|`.fes`|Screen/menu script|
-|[[ZtPackage]]|`.zt`|Packaged file that can be exported from in-game|
+|[[ZtPackage]] **✓**|`.zt`|Packaged file that can be exported from in-game|
 
 ## Data Types
 
-These are the data types present when explaining file specifications
+These are the data types present when explaining file specifications.
 
 |Type|Size|
 |--:|:--|
