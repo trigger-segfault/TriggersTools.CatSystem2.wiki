@@ -30,6 +30,7 @@ string DecryptVCode(byte[] vcode, byte[] keyCode) {
     Blowfish blowfish = new Blowfish();
     blowfish.SetKey(keyCode); // Key does not need to be a multiple of 8.
 
+    // Decryption buffer needs to be a multiple of 8.
     byte[] vcodeBuffer = new byte[(vcode.Length + 7) / 8 * 8];
     Array.Copy(vcodeData, vcodeBuffer, vcode.Length);
 
