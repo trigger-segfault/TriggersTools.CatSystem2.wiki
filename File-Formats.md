@@ -17,13 +17,13 @@ These are the data types present when explaining file specifications.
 
 |Type|Size|
 |--:|:--|
-|`byte`|1 byte unsigned integer|
-|`uint16`|2 bytes unsigned integer|
-|`uint32`|4 bytes unsigned integer|
-|`uint64`|8 bytes unsigned integer|
-|`int16`|2 bytes signed integer|
-|`int32`|4 bytes signed integer|
-|`int64`|8 bytes signed integer|
+|`byte`|1-byte unsigned integer|
+|`uint16`|2-byte unsigned integer|
+|`uint32`|4-byte unsigned integer|
+|`uint64`|8-byte unsigned integer|
+|`int16`|2-byte signed integer|
+|`int32`|4-byte signed integer|
+|`int64`|8-byte signed integer|
 |`byte[n]`|Array of `n` bytes|
 |`char[n]`|String of `n` **bytes** of characters|
 |`string`|Null-terminated string|
