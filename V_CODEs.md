@@ -33,7 +33,7 @@ string DecryptVCode(byte[] vcode, byte[] keyCode) {
     byte[] vcodeBuffer = new byte[(vcode.Length + 7) / 8 * 8];
     Array.Copy(vcodeData, vcodeBuffer, vcode.Length);
 
-    blowfish.Encrypt(vcodeBuffer);
+    blowfish.Decrypt(vcodeBuffer);
 
     int index = Array.IndexOf(vcodeBuffer, 0);
     return Encoding.ASCII.GetString(vcodeBuffer, 0, (index != -1 ? index : vcodeBuffer.Length));
