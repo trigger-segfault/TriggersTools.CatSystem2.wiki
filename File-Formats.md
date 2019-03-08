@@ -8,7 +8,7 @@ Pages marked with **✓** next to them have at least some filled in documentatio
 |[[HgxImage]]|`.hg2`, `.hg3`|Images with position info and multiple frames|
 |[[Animation]]|`.anm`|Animation script for Images with multiple frames|
 |[[SceneScript]] **✓**|`.cst`|Message scene script|
-|[[ScreenScript]]|`.fes`|Screen/menu script|
+|[[ScreenScript]] **✓**|`.fes`|Screen/menu script|
 |[[ZtPackage]]|`.zt`|Packaged file that can be exported from in-game|
 
 ## Data Types
