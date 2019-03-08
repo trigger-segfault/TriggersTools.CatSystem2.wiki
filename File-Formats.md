@@ -4,7 +4,7 @@ Pages marked with **✓** next to them have at least some filled in documentatio
 
 |Wiki Page|Extensions|Description
 |:--|:--|:--|
-|[[Kifint]]|`.int`|Archives for all CatSystem2 files of a specific type|
+|[[KifintArchive]]|`.int`|Archives for all CatSystem2 files of a specific type|
 |[[Hg3Image]]|`.hg2`, `.hg3`|Images with position info and multiple frames|
 |[[Animation]]|`.anm`|Animation script for Images with multiple frames|
 |[[SceneScript]] **✓**|`.cst`|Message scene script|
