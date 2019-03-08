@@ -1,5 +1,6 @@
 Some values unknown, but still readable.
 
+Unlike other CatSystem2 file formats, the `.zt` package format does not have a proper file header.
 
 # File Structure
 
