@@ -24,7 +24,7 @@ These are the data types present when explaining file specifications.
 |`int16`|2-byte signed integer|
 |`int32`|4-byte signed integer|
 |`int64`|8-byte signed integer|
-|`bool`|4-byte boolean (0 or 1)|
+|`bool32`|4-byte boolean (0 or 1)|
 |`byte[n]`|Array of `n` bytes|
 |`char[n]`|String of `n` **bytes** of characters|
 |`string`|Null-terminated string|
