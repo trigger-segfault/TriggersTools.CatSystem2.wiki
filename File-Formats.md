@@ -6,7 +6,7 @@ Pages marked with **✓** next to them have had the known extent of their file s
 |:--|:--|:--|
 |[[KifintArchive]]|`.int`|Archives for all CatSystem2 files of a specific type|
 |[[HgxImage]]|`.hg2`, `.hg3`|Images with position info and multiple frames|
-|[[Animation]]|`.anm`|Animation script for Images with multiple frames|
+|[[Animation]] **✓**|`.anm`|Animation script for Images with multiple frames|
 |[[SceneScript]] **✓**|`.cst`|Message scene script|
 |[[ScreenScript]] **✓**|`.fes`|Screen/menu script|
 |[[ZtPackage]] **✓**|`.zt`|Packaged files that can be exported from in-game|
