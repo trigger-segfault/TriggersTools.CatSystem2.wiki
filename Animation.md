@@ -51,7 +51,7 @@ Every command after `if` is undocumented and untested, for the `ifx` family of c
 |ifn [var] [value] [label]|`6`|Jump to label if variable != value|
 |ifg [var] [value] [label]|`7`|Jump to label if variable > value|
 |ifs [var] [value] [label]|`8`|Jump to label if variable < value|
-|`ifge [var] [value] [label]`|`9`|Jump to label if variable >= value|
+|ifge [var] [value] [label]|`9`|Jump to label if variable >= value|
 |ifse [var] [value] [label]|`10`|Jump to label if variable <= value|
 |max [param]|`11`|Unknown functionality|
 |blend [param]|`12`|Unknown functionality|
