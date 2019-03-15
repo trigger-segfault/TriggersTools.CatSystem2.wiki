@@ -19,9 +19,9 @@ These always immediately precede the previous AnimationLine’s Parameters.
 |--:|:--|:--|
 |`uint32`|Type|Action performed by the line|
 
-### AnimationLine Parameters
+### AnimationLine Parameter Table
 
-These always immediately precede the AnimationLine.
+These always immediately precede each AnimationLine.
 
 `N = 8`
 
