@@ -9,7 +9,7 @@ Pages marked with **✓** next to them have had the known extent of their file s
 |[[Animation]]|`.anm`|Animation script for Images with multiple frames|
 |[[SceneScript]] **✓**|`.cst`|Message scene script|
 |[[ScreenScript]] **✓**|`.fes`|Screen/menu script|
-|[[ZtPackage]] **✓**|`.zt`|Packaged file that can be exported from in-game|
+|[[ZtPackage]] **✓**|`.zt`|Packaged files that can be exported from in-game|
 
 ## Data Types
 
@@ -32,4 +32,5 @@ These are the data types present when explaining file specifications.
 
 * All `integer` types are read in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) format.
 * All `string` and `char[n]` types  are read with [Shift JIS (Codepage 932)](https://en.wikipedia.org/wiki/Shift_JIS) encoding.
+* The `char[n]` type uses null characters as padding, so this type is essentially null terminated as well unless there are `n` characters.
 * All compression is done with [Zlib](https://en.wikipedia.org/wiki/Zlib) unless otherwise specified.
