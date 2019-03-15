@@ -24,6 +24,7 @@ These are the data types present when explaining file specifications.
 |`int16`|2-byte signed integer|
 |`int32`|4-byte signed integer|
 |`int64`|8-byte signed integer|
+|`bool`|4-byte boolean (0 or 1)|
 |`byte[n]`|Array of `n` bytes|
 |`char[n]`|String of `n` **bytes** of characters|
 |`string`|Null-terminated string|
@@ -32,5 +33,5 @@ These are the data types present when explaining file specifications.
 
 * All `integer` types are read in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) format.
 * All `string` and `char[n]` types  are read with [Shift JIS (Codepage 932)](https://en.wikipedia.org/wiki/Shift_JIS) encoding.
-* The `char[n]` type uses null characters as padding, so this type is essentially null terminated as well unless there are `n` characters.
+* The `char[n]` type uses null characters as padding, so this type is essentially null terminated as well unless there are `n` bytes of characters.
 * All compression is done with [Zlib](https://en.wikipedia.org/wiki/Zlib) unless otherwise specified.
