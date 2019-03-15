@@ -63,11 +63,13 @@ Every command after `if` is undocumented and untested, for the `ifx` family of c
 
 ## About Compiled Parameters
 
-If a command has an optional parameter, this parameter will always be present whether or not it was specified. In the case of (max), it’s value will be the same as [min]
+If a command has an optional parameter, this parameter will **always** be present whether or not it was specified. In the case of (max), it’s value will be the same as [min].
 
 Command parameters that ask for a variable do not set the IsVariable flag in the parameter normally. In fact, it’s possible to pass a variable in its place (with @) and the variable’s value will be the index of the variable. (This is untested!)
 
 Labels in animation scripts get converted to the index of the first command after the label when compiled. A label at the beginning of the file will have a value of 0 in the parameter.
+
+All AnimationLines have 8 parameters no matter the number of parameters the LineType requires, any parameters after the total count will be ignored.
 
 ## About Script Parameters
 
