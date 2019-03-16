@@ -14,7 +14,7 @@ The Type, Name, (and optionally the Language), are used to obtain the resource f
 
 **V\_CODE**s can be extracted from the CatSystem2 executable using Windows API methods such as `LoadLibraryEx`, `FindResource`, `LoadResource`, `LockResource`, `SizeofResource`, and `FreeLibrary`. *(These will not be linked to because Microsoft will change up their URLs and break these within a year's time)*
 
-**Important Note:** The executable used to launch the game may not be the *CatSystem2 executable*. Grisaia games often have a `.bin` file with the same name that is actually launched when running the executable. In this situation, the `.bin` file is the CatSystem2 executable with the **V\_CODE** resource.
+**Important Note:** The executable used to launch the game may not be the *CatSystem2 executable*. Grisaia games often have a `.bin` file with the same name that is actually launched when running the `.exe` file. In this situation, the `.bin` file is the CatSystem2 executable with the **V\_CODE** resources.
 
 ## Decrypting
 
