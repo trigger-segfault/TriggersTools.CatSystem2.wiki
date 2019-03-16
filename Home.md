@@ -20,7 +20,7 @@ Windmill's mascot character is **Manju**: ![Manju :3](https://i.imgur.com/X6YJhQ
 
 This is a list of all games that have been involved in testing of the CatSystem2 library, which helps improve knowledge of the file formats and other functionality.
 
-This list is in dire need of expansion outside of Grisaia games and the Cs2 Toolset.
+**This list is in dire need of expansion outside of Grisaia games and the Cs2 Toolset.**
 
 * **[Cs2 Toolset v4.01](http://cs2.suki.jp/download)** - `.hg3` images, `.cst` scripts, `.fes` scripts, Debug Mode
 * **[Grisaia no Kajitsu](https://vndb.org/v5154)** - `.hg3` images, [Msg. RNG](https://youtu.be/oS6jlOWyQA8), [Spr. Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
