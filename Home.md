@@ -2,7 +2,7 @@
 
 **TriggersTools.CatSystem2** is a library designed to make working with CatSystem2 file formats quick and easy. This wiki, however, is aimed at information on CatSystem2 in general like: File Specifications, undocumented functionality, and so on.
 
-**CatSystem2**, (often abbreviated **Cs2**), is a Japanese visual novel game engine developed by **Windmill** that was released in 2008.
+**CatSystem2**, (often abbreviated **Cs2**), is a Japanese visual novel game engine for Windows developed by **Windmill** that was released in 2008.
 
 ## Wiki Table of Contents
 
