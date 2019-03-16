@@ -1,4 +1,4 @@
-# CatSystem2 Documentation Wiki ![Cs2Icon](https://i.imgur.com/GGlRNQr.png)
+# CatSystem2 Advanced Documentation Wiki ![Cs2Icon](https://i.imgur.com/GGlRNQr.png)
 
 <p align="center"><img alt="CatSystem2 Demo Title" src="https://i.imgur.com/MrFFLZK.png"></p>
 
