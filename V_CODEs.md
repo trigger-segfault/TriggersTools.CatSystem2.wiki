@@ -16,28 +16,32 @@
 
 ## Decrypting
 
-**V\_CODE**s are decrypted using the **KEY\_CODE** and a [Blowfish cipher](https://en.wikipedia.org/wiki/Blowfish_(cipher)). First, take the **KEY\_CODE** byte array, and XOR each byte by `0xCD`. Then pass the modified **KEY\_CODE** to the Blowfish cipher as the key. Because Blowfish requires buffers to be a multiple of 8 bytes, make sure your **V\_CODE** byte array is a multiple of 8 bytes rounded up.
+**V\_CODE**s are decrypted using the **KEY\_CODE** and a [[Blowfish cipher|Ciphers & PRNGs#blowfish]]. First, take the **KEY\_CODE** byte array, and XOR each byte by `0xCD`. Then pass the modified **KEY\_CODE** to the Blowfish cipher as the key. Because Blowfish requires buffers to be a multiple of 8 bytes, make sure your **V\_CODE** byte array is a multiple of 8 bytes rounded up.
 
-**Important Note:** Setting the key for a [Blowfish cipher](https://en.wikipedia.org/wiki/Blowfish_(cipher)) is *much* more expensive than the decryption process. It's highly recommend you keep a copy of your seeded Blowfish class handy so that you do not need to set the key every time.
-
-### Example
+### Code Sample
 
 ```cs
 string DecryptVCode(byte[] vcode, byte[] keyCode) {
+    // This assumes the keyCode buffer passed in will not be used after this.
+    // If you want to reuse the keyCode buffer, either perform the XOR once
+    // beforehand outside of the method, or perform the same XOR again at
+    // the end of the method before returning.
     for (int i = 0; i < keyCode.Length; i++)
         keyCode[i] ^= 0xCD;
 
-    Blowfish blowfish = new Blowfish();
-    blowfish.SetKey(keyCode); // Key does not need to be a multiple of 8.
+    // Key does not need to be a multiple of 8.
+    Blowfish blowfish = new Blowfish(keyCode);
 
-    // Decryption buffer needs to be a multiple of 8.
-    byte[] vcodeBuffer = new byte[(vcode.Length + 7) / 8 * 8];
+    // Decryption buffer needs to be rounded up to the next multiple of 8.
+    // & ~7 is equivalent to `(int) / 8 * 8`.
+    byte[] vcodeBuffer = new byte[(vcode.Length + 7) & ~7];
     Array.Copy(vcodeData, vcodeBuffer, vcode.Length);
 
     blowfish.Decrypt(vcodeBuffer);
 
-    // Shorten the string if there is a null-terminator.
+    // Shorten the string if there is a null-character.
     int index = Array.IndexOf(vcodeBuffer, 0);
-    return Encoding.ASCII.GetString(vcodeBuffer, 0, (index != -1 ? index : vcodeBuffer.Length));
+    int length = (index != -1 ? index : vcodeBuffer.Length);
+    return Encoding.ASCII.GetString(vcodeBuffer, 0, length);
 }
 ```
