@@ -23,9 +23,9 @@ This is a list of all games that have been involved in testing of the CatSystem2
 This list is in dire need of expansion outside of Grisaia games and the Cs2 Toolset.
 
 * **[Cs2 Toolset v4.01](http://cs2.suki.jp/download)** - `.hg3` images, `.cst` scripts, `.fes` scripts, Debug Mode
-* **[Grisaia no Kajitsu](https://vndb.org/v5154)** - `.hg3` images, Message Randomizer, [Sprite Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
-* **[Grisaia no Meikyuu](https://vndb.org/v7723)** - `.hg3` images, `.cst` scripts, Debug Mode, Message Randomizer, [Sprite Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
-* **[All Grisaias (not PT)](https://vndb.org/v5154)** - `.hg3` images, [Sprite Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
+* **[Grisaia no Kajitsu](https://vndb.org/v5154)** - `.hg3` images, [Msg. Randomizer](https://youtu.be/oS6jlOWyQA8), [Spr. Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
+* **[Grisaia no Meikyuu](https://vndb.org/v7723)** - `.hg3` images, `.cst` scripts, Debug Mode, [Msg. Randomizer](https://youtu.be/oS6jlOWyQA8), [Spr. Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
+* **[All Grisaias (not PT)](https://vndb.org/v5154)** - `.hg3` images, [Spr. Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
 
 # Helpful Resources
 
