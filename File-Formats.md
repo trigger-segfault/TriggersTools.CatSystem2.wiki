@@ -4,7 +4,7 @@ Pages marked with **✓** next to them have had the known extent of their file s
 
 |Wiki Page|Extensions|Description
 |:--|:--|:--|
-|[[KifintArchive]]|`.int`|Archives for all CatSystem2 files of a specific type|
+|[[KifintArchive]] **✓**|`.int`|Archives for all CatSystem2 files of a specific type|
 |[[HgxImage]]|`.hg2`, `.hg3`|Images with position info and multiple frames|
 |[[Animation]] **✓**|`.anm`|Animation script for Images with multiple frames|
 |[[SceneScript]] **✓**|`.cst`|Message scene script|
@@ -14,6 +14,8 @@ Pages marked with **✓** next to them have had the known extent of their file s
 ## Data Types
 
 These are the data types present when explaining file specifications.
+
+Although most types are listed as `uint32` in File Specifications, the TriggersTools.CatSystem2 C# implementation often uses `int32` values instead to avoid unnecessary casting or `unchecked((int) )` calls.
 
 |Type|Size|
 |--:|:--|
