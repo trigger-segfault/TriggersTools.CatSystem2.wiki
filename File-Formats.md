@@ -15,7 +15,7 @@ Pages marked with **✓** next to them have had the known extent of their file s
 
 These are the data types present when explaining file specifications.
 
-Although most types are listed as `uint32` in File Specifications, the TriggersTools.CatSystem2 C# implementation often uses `int32` values instead to avoid unnecessary casting or `unchecked((int) )` calls.
+Although most types are listed as `uint32` in File Specifications, the TriggersTools.CatSystem2 C# implementation often uses `int32` values instead to avoid unnecessary casting or `unchecked` blocks.
 
 |Type|Size|
 |--:|:--|
