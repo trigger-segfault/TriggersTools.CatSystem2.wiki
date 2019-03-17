@@ -2,7 +2,7 @@ Some values unknown but still much more readable than other implementations
 
 # File Structure
 
-This header uses the same structure as [[HG-2 Image]]'s header.
+This header uses the same structure as [[HG‐2 Image]]'s header.
 
 |Data Type|Value|Description|
 |--:|:--|:--|
