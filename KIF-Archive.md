@@ -30,7 +30,7 @@ Format fully deciphered.
 
 ## Additional Notes
 
-Entry.FileNameRaw is listed as a `byte[64]` because the original read bytes are needed during [[UnobfuscateFileName|KifintArchive#unobfuscatefilename]] (except for **"\_\_key\_\_.dat"**). Below is a property to access the FileName of an Entry. It shall be assumed that this get-only property is contained within the Entry structure definition during code samples.
+Entry.FileNameRaw is listed as a `byte[64]` because the original read bytes are needed during [[UnobfuscateFileName|KIF Archive#unobfuscatefilename]] (except for **"\_\_key\_\_.dat"**). Below is a property to access the FileName of an Entry. It shall be assumed that this get-only property is contained within the Entry structure definition during code samples.
 
 ```cs
 string FileName {
@@ -43,8 +43,8 @@ string FileName {
 }
 ```
 
-See [[DecryptEntries|KifintArchive#decryptentries]] for a code sample on how entries are decrypted.<br/>
-See [[DecryptEntryData|KifintArchive#decryptentrydata]] for a code sample on how entry data is decrypted.
+See [[DecryptEntries|KIF Archive#decryptentries]] for a code sample on how entries are decrypted.<br/>
+See [[DecryptEntryData|KIF Archive#decryptentrydata]] for a code sample on how entry data is decrypted.
 
 # Decryption
 
@@ -61,7 +61,7 @@ KIFINT archives are usually not readable without decryption.
 
 ### Key: V\_CODE2
 
-See [[V_CODEs]] for more information on how to acquire the **V\_CODE2**. The **V\_CODE2** is used in [[GenerateTocSeed|KifintArchive#generatetocseed]]. The 
+See [[V_CODEs]] for more information on how to acquire the **V\_CODE2**. The **V\_CODE2** is used in [[GenerateTocSeed|KIF Archive#generatetocseed]]. The 
 
 ### Key: "\_\_key\_\_.dat" Entry
 
@@ -75,13 +75,13 @@ The **"\_\_key\_\_.dat"** Entry has the same size and structure as an normal Ent
 |`uint32`|Unknown (Offset)|Value is non-zero|
 |`uint32`|Seed (Length)|The seed to pass to Mersenne Twister|
 
-Unlike a normal encrypted Entry, **"\_\_key\_\_.dat"**'s FileName will always be visible without calling [[UnobfuscateFileName|KifintArchive#unobfuscatefilename]]. As such, it's data type is listed as `char[64]` instead of `byte[64]`.
+Unlike a normal encrypted Entry, **"\_\_key\_\_.dat"**'s FileName will always be visible without calling [[UnobfuscateFileName|KIF Archive#unobfuscatefilename]]. As such, it's data type is listed as `char[64]` instead of `byte[64]`.
 
 ### Key: TocSeed
 
 The table of contents seed (**TocSeed** in code) is half of a [[Mersenne Twister|Ciphers and PRNGs#mersenne-twister]] seed used during the unobfuscation of encrypted Entry FileNames.
 
-See [[GenerateTocSeed|KifintArchive#generatetocseed]] on how to get the **TocSeed** from the **V\_CODE2**.
+See [[GenerateTocSeed|KIF Archive#generatetocseed]] on how to get the **TocSeed** from the **V\_CODE2**.
 
 ### Key: FileKey
 
@@ -165,7 +165,7 @@ void DecryptEntryData(byte[] entryData, Blowfish blowfish) {
 
 ### GenerateTocSeed
 
-See [[Key: TocSeed|KifintArchive#key-tocseed]].
+See [[Key: TocSeed|KIF Archive#key-tocseed]].
 
 ```cs
 uint GenerateTocSeed(string vcode2) {
@@ -195,7 +195,7 @@ uint GenerateTocSeed(string vcode2) {
 
 ### UnobfuscateFileName
 
-See [[Key: TocSeed|KifintArchive#key-tocseed]].
+See [[Key: TocSeed|KIF Archive#key-tocseed]].
 
 ```cs
 void UnobfuscateFileName(byte[] fileName, uint seed) {
