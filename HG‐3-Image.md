@@ -104,8 +104,8 @@ Specifies a standard image type that both HG-2 and HG-3 images use.
 |`uint32`|DecompressedDataLength|Decompressed length of unrle copy data|
 |`uint32`|CompressedCmdLength|Compressed length of unrle copy cmd bits|
 |`uint32`|DecompressedCmdLength|Decompressed length of unrle copy cmd bits|
-|*byte[CompressedDataLength]*|Compressed unrle copy data|
-|*byte[CompressedCmdLength]*|Compressed unrle copy cmd bits|
+|*byte[CompressedDataLength]*|UnrleData|Compressed unrle copy data|
+|*byte[CompressedCmdLength]*|UnrleCmd|Compressed unrle copy cmd bits|
 
 See [[ProcessImage]] for how standard HG-2 and HG-3 images are processed.
 
