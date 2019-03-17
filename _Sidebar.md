@@ -1,4 +1,4 @@
-### CatSystem2 Wiki
+### Table of Contents
 
 ● &nbsp;**[[Home]]**<br>
 ● &nbsp;**[[General Info]]**<br>
