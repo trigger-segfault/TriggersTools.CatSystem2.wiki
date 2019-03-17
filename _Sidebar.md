@@ -1,5 +1,20 @@
 ### Table of Contents
 
+* **[[Home]]**
+* **[[General Info]]**
+* **[[File Formats]]**
+  * [[V\_CODEs]]
+  * [[KIF Archive]]
+  * [[HG‐2 Image]]
+  * [[HG‐3 Image]]
+  * [[ANM Animation]]
+  * [[CST Scene]]
+  * [[FES Screen]]
+  * [[ZT Package]]
+* **[[Decompiling]]**
+* **[[Localization]]**
+* **[[Debug Mode]]**
+
 ● &nbsp;**[[Home]]**<br>
 ● &nbsp;**[[General Info]]**<br>
 ● &nbsp;**[[File Formats]]**<br>
