@@ -2,11 +2,13 @@ Some values unknown but still much more readable than other implementations
 
 # File Structure
 
+This header uses the same structure as [[HG-2 Image]]'s header.
+
 |Data Type|Value|Description|
 |--:|:--|:--|
 |`char[4]`|"HG-3"|File Signature|
 |`uint32`|HeaderSize|Size of this header, always 12|
-|`uint32`|Format(?)|Some sort of format applied to the header, always 768|
+|`uint32`|Format(?)|Some sort of format applied to the file structure, always `0x300`|
 
 `StartPosition = stream.Position`
 
