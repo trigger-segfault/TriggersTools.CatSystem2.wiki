@@ -15,7 +15,7 @@ This header uses the same structure as [[HG‐2 Image]]'s header.
 ## Frame
 
 `Position = StartPosition + FrameHeader.OffsetNext`<br/>
-`StartPosition = stream.Position`
+`StartPosition = stream.Position`<br/>
 `do while FrameHeader.OffsetNext != 0`
 
 ### FrameHeader
@@ -90,9 +90,9 @@ These are all the known tag types that can appear after the Stdinfo structure of
 
 ## Tag "img####"
 
-Where "####" is replaced with a four digit number, padded with zeros.<br/>
-A number other than "0000" has yet to be encountered, and it is unknown what this number is used for.<br/>
-The binaries for reading HG-3 images don't hardcode the tag as "img0000" so it must have some sort of use.
+Where `####` is replaced with a four digit number, padded with zeros.<br/>
+A number other than `0000` has yet to be encountered, and it is unknown what this number is used for.<br/>
+The binaries for reading HG-3 images don't hardcode the tag as `"img0000"` so it must have some sort of use.
 
 Specifies a standard image type that both HG-2 and HG-3 images use.
 
@@ -136,8 +136,8 @@ When combined with Tag "img_al", all alpha bytes for the JPEG image overwritten 
 
 ## Tag "ats####"
 
-Where "####" is replaced with a four digit number, padded with zeros.<br/>
-The "####" represents the ID of the attribute which is used to reference it in-game.
+Where `####` is replaced with a four digit number, padded with zeros.<br/>
+The `####` represents the ID of the attribute which is used to reference it in-game.
 
 Specifies an **Attribute**, which is a set of coordinates, size, and color for drawing sprites on top of other sprites, such as the 💢 (anger) manpu.
 
@@ -147,7 +147,7 @@ Specifies an **Attribute**, which is a set of coordinates, size, and color for d
 |`int32`|Y|Y coordinate of the attribute relative to the top of the current frame|
 |`uint32`|Width|Width to draw the image with|
 |`uint32`|Height|Height to draw the image with|
-|`uint32`|Color|Color to draw the image with, #AARRGGBB|
+|`uint32`|Color|Color to draw the image with, Format: `#AARRGGBB`|
 
 ## Tag "cptype"
 
