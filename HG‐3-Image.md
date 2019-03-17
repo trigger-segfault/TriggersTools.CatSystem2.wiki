@@ -52,8 +52,8 @@ This always immediately precedes Tag "stdinfo".
 |`uint32`|BitDepth|Number of bits per pixel, 24 or 32|
 |`int32`|OffsetX|Horizontal offset of the image from the left|
 |`int32`|OffsetY|Vertical offset of the image from the top|
-|`uint32`|Total Width|Total width of the image with OffsetX applied|
-|`uint32`|Total Height|Total height of the image with OffsetY applied|
+|`uint32`|TotalWidth|Total width of the image with OffsetX applied|
+|`uint32`|TotalHeight|Total height of the image with OffsetY applied|
 |`bool32`|IsTransparent|True if transparency is used in the image|
 |`int32`|BaseX|Horizontal center of the image, used for drawing in-game|
 |`int32`|BaseY|Vertical center of the image, used for drawing in-game|
