@@ -14,7 +14,7 @@
 * **[[Decompiling]]**
 * **[[Localization]]**
 * **[[Debug Mode]]**
-
+<!--
 ● &nbsp;**[[Home]]**<br>
 ● &nbsp;**[[General Info]]**<br>
 ● &nbsp;**[[File Formats]]**<br>
@@ -29,3 +29,4 @@
 ● &nbsp;**[[Decompiling]]**<br>
 ● &nbsp;**[[Localization]]**<br>
 ● &nbsp;**[[Debug Mode]]**
+-->
