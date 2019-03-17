@@ -8,7 +8,7 @@ The Type, Name, (and optionally the Language), are used to obtain the resource f
 |:--|:--|:--|:---|
 |KEY\_CODE|KEY|`0x0411`|Key to decrypt **V\_CODE**s|
 |V\_CODE|DATA|`0x0411`|Unknown usage. Often present in `config/startup.xml`|
-|V\_CODE2|DATA|`0x0411`|Used to decrypt [[KifintArchive]]s|
+|V\_CODE2|DATA|`0x0411`|Used to decrypt [[KIF Archive]]s|
 
 ## Extracting
 
