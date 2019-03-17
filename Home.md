@@ -1,6 +1,6 @@
 # CatSystem2 Documentation Wiki ![Cs2Icon](https://i.imgur.com/GGlRNQr.png)
 
-<p align="center"><img alt="CatSystem2 Demo Title" src="https://i.imgur.com/PMmwsU7.png"></p>
+<p align="center"><img alt="CatSystem2 Demo Title" src="https://i.imgur.com/MrFFLZK.png"></p>
 
 **TriggersTools.CatSystem2** is a library designed to make working with CatSystem2 file formats quick and easy. This wiki, however, is aimed at information on CatSystem2 in general like: File Specifications, undocumented functionality, localization, patching, and so on.
 
