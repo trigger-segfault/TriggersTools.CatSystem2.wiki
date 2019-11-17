@@ -6,4 +6,4 @@ See the following links for more information on HG-X images.
 |:--|:--|
 |[[HG‐2 Image]]|HG-2 image file format|
 |[[HG‐3 Image]]|HG-3 image file format|
-|[[HG‐X Processing]]|HG-2 and HG-3 standard image data extraction|
+|[[HG‐X ProcessImage]]|HG-2 and HG-3 standard image data extraction|
