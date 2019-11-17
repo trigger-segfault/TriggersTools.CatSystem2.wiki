@@ -30,14 +30,15 @@ This is a list of all games that have been involved in testing of the CatSystem2
 # Helpful Resources
 
 * **[Windmill Wikipedia](https://en.wikipedia.org/wiki/Windmill_(company))**
-* **[Hacking the Grisaia](http://www.doddlercon.com/main/?p=171)** - Locatization
+* **[Hacking the Grisaia](http://www.doddlercon.com/main/?p=171)** - Localization
 
 ### Useful Projects
 
-* **[marcussacana's CatSceneEditor](https://github.com/marcussacana/CatSceneEditor)**
-* **[FuckGalEngine/CatSystem2](https://github.com/Inori/FuckGalEngine/tree/master/CatSystem2)**
-* **[chinesize/CatSystem2](https://github.com/regomne/chinesize/tree/master/CatSystem2)**
-* **[Doddler's Kamikaze Tools](http://www.doddlercon.com/main/?p=120)** - Locatization Tools
+* **[morkt/GARbro > CatSystem](https://github.com/morkt/GARbro/tree/master/ArcFormats/CatSystem)** - Visual Novels resource browser
+* **[marcussacana/CatSceneEditor](https://github.com/marcussacana/CatSceneEditor)** - Scene Editor and Debug Patcher
+* **[Inori/FuckGalEngine > CatSystem2](https://github.com/Inori/FuckGalEngine/tree/master/CatSystem2)**
+* **[regomne/chinesize > CatSystem2](https://github.com/regomne/chinesize/tree/master/CatSystem2)**
+* **[Doddler's Kamikaze Tools](http://www.doddlercon.com/main/?p=120)** - Localization tools
 * **[asmodean's exkifint & hgx2bmp](http://asmodean.reverse.net/pages/exkifint.html)**
 
 ### Japanese Links ![🇯🇵](https://i.imgur.com/A5zE07w.png)
