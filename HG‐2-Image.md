@@ -18,8 +18,6 @@ This header uses the same structure as [[HG‐3 Image]]'s header.
 `StartPosition = stream.Position`<br/>
 `do while Frame.OffsetNext != 0`
 
-This always immediately precedes Tag "stdinfo".
-
 |Data Type|Value|Description|
 |--:|:--|:--|
 |`uint32`|Width|Condensed width of the image (without transparency)|
@@ -60,4 +58,4 @@ This always immediately precedes the Frame info/Frame Base.
 |*byte[CompressedDataLength]*|UnrleData|Compressed unrle copy data|
 |*byte[CompressedCmdLength]*|UnrleCmd|Compressed unrle copy cmd bits|
 
-See [[ProcessImage]] for how standard HG-2 and HG-3 images are processed.
+See [[HG‐X ProcessImage]] for how standard HG-2 and HG-3 image data is made readable.
