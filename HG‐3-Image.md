@@ -107,14 +107,14 @@ Specifies a standard image type that both HG-2 and HG-3 images use.
 |*byte[CompressedDataLength]*|UnrleData|Compressed unrle copy data|
 |*byte[CompressedCmdLength]*|UnrleCmd|Compressed unrle copy cmd bits|
 
-See [[ProcessImage]] for how standard HG-2 and HG-3 images are processed.
+See [[HG‐X ProcessImage]] for how standard HG-2 and HG-3 image data is made readable.
 
 ## Tag "img_al"
 
 Specifies image alpha data that is to be added to Tag "img_jpg".<br/>
 This tag has yet to be encountered without a Tag "img_jpg".
 
-Unlike the output of Tag "img####" + [[ProcessImage]], there is no padding for the stride of the alpha bytes.
+Unlike the output of Tag "img####" + [[HG‐X ProcessImage]], there is no padding for the stride of the alpha bytes.
 
 |Data Type|Value|Description|
 |--:|:--|:--|
