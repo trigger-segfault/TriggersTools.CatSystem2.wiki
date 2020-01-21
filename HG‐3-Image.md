@@ -78,7 +78,7 @@ Both Tag "stdinfo" and Frame Tags are of the same structure, and are both assign
 
 This always immediately precedes Frame Tags.
 
-Each tag type has a different way of reading the data. See the [[Tags|HgxImage#tags]] section for a list of known tags and their structure.
+Each tag type has a different way of reading the data. See the [[Tags|HG‐3-Image#tags]] section for a list of known tags and their structure.
 
 |Data Type|Value|Description|
 |--:|:--|:--|
