@@ -10,7 +10,7 @@ Pages marked with **✓** next to them have had the known extent of their file s
 |[[ANM Animation]] **✓**|`.anm`|Animation script for Images with multiple frames|
 |[[CST Scene]] **✓**|`.cst`|Message scene script|
 |[[FES Screen]] **✓**|`.fes`|Screen/menu script|
-|[[ZT Package]] **✓**|`.zt`|Packaged files that can be exported from in-game|
+|[[ZT Package]]|`.zt`|Packaged files that can be exported from in-game|
 
 ## Encryption/Compression
 
