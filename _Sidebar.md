@@ -14,6 +14,7 @@
 * **[[Decompiling]]**
 * **[[Localization]]**
 * **[[Debug Mode]]**
+* **[[Shift JIS]]**
 <!--
 ● &nbsp;**[[Home]]**<br>
 ● &nbsp;**[[General Info]]**<br>
