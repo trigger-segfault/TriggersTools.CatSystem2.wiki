@@ -15,6 +15,7 @@ Windmill's mascot character is **Manju**: ![Manju :3](https://i.imgur.com/X6YJhQ
 * **[[Decompiling]]** - Decompiling `.anm`, `.cst`, and `.fes` scripts into a compilable text files
 * **[[Localization]]** - Hurdles when translating Cs2 games
 * **[[Debug Mode]]** - Patching Cs2 games to activate in-game debugging tools
+* **[[Shift JIS]]** - Notes on the Japanese character encoding used by CatSystem2
 
 ## Games Tested Against
 
