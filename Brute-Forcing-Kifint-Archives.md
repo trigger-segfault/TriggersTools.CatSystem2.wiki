@@ -28,3 +28,7 @@ BUT, if you test a known V\_CODE2 that results in 100% expected deciphered filen
 * There are only a handful of common file extensions per each archive type.
 * The inclusion of Upper and lowercase letters simplifies things, because an extension with upper and lowercase characters is almost always unexpected.
 * Numbers and other symbols are constant and unchanged in the Beaufort cipher, so they can be used to guess the original filename.
+
+## Machine Learning
+
+Using known sets of expected file names, extensions, and archive names as a model, Machine Learning could be a viable, *albeit over-complicated*, approach to identifying what constitutes a "correct deciphered filename."
