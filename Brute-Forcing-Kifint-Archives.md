@@ -28,7 +28,7 @@ Because these two types of information are independently encrypted, you can easi
 
 This is not a necessary task to ever perform, but when you have an archive without the game, you may want to see what's inside.
 
-First, were going to throw out the idea of just using a list of known V\_CODE2s, that's no fun, and isn't a foolproof solution.
+First, we're going to throw out the idea of just using a list of known V\_CODE2s, that's no fun, and isn't a foolproof solution.
 
 BUT, if you test a known V\_CODE2 that results in 100% expected deciphered filenames, then you can save yourself from the trouble below.
 
@@ -73,3 +73,111 @@ Using known sets of expected file names, extensions, and archive names as a mode
 * More than one transformation will not obscure the text anymore.
 * An even number of transforms will result in a fixed cipher index offset for all characters in the text.
 * No character in Text ciphered with different keys can ever match (will fail at index 0 or match)
+
+
+## All Known File-Extensions
+
+|Kind            |CatSystem2 Formats           |Common Formats                     |
+|:---------------|:----------------------------|:----------------------------------|
+|Image           |`anm` `hg2` `hg3`            |`bmp` `cur` `otf` `ttf`            |
+|Media           |`tag`                        |`avi` `mov` `mpg` `ogg` `wav` `wmv`|
+|Config          |`dat` `tbl`                  |`cvs` `txt` `xml`                  |
+|Script          |`cst` `cstl` `fes`           |`js`                               |
+|Graphics        |`kx2` `kx3` `mdl` `ppi` `shd`||
+|Data            |`qdb`  `zt`                  ||
+|Unknown         |`cnf` `kcs` `psz`            ||
+|*Common*<br/>*Unarchived*|`dat` `dnf` `hg3` `id` `int`<br/>`lst` `ppi`|`bin` `bmp` `cur` `dll` `exe` `ico`<br/>`otf` `ttf` `txt`|
+
+<!--
+<details>
+<summary>Formats by Archive name</summary>
+|Archive          |Known Formats                |
+|:----------------|:----------------------------|
+|`bgm`            |`ogg` `wav` `wmv`|
+|`bgse`           |`ogg` `wav` `wmv`|
+|`bgv`            |`ogg` `wav` `wmv`|
+|`config`         |`cvs` `dat` `tbl` `txt` `xml`|
+|`cursor`         |`cur`|
+|`export`         |`zt`|
+|`fes`            |`fes`|
+|`font`           |`otf` `ttf`|
+|`hse`            |`ogg` `wav` `wmv`|
+|`image`          |`anm` `hg2` `hg3`|
+|`js` (javascript)|`js`|
+|`kcs`            |`kcs`|
+|`kx3`            |`kx3`|
+|`kx2`            |`kx2`|
+|`kxs`            |`kxs` `mdl`|
+|`m2config`       |`cnf`|
+|`mot`            |`kcs`|
+|`movie`          |`avi` `mov` `mpg` `wmv`|
+|`pcm`            |`ogg` `wav` `wmv`|
+|`pcm_tag` (tag)  |`tag`|
+|`psz` (m2psb)    |`psz`|
+|`ptcl`           |`kcs`|
+|`ptcldat`        |`xml`|
+|`ptclpi`         |`ppi`|
+|`qdb` (database) |`qdb`|
+|`scene`          |`cst` `cstl`|
+|`se`             |`ogg` `wav` `wmv`|
+|`shd`            |`shd`|
+|`texture`        |`anm` `hg2` `hg3`|
+|`update`         |\*|
+|`veff`           |`avi`|
+|`wd` (wallpaper) |`bmp`|
+|*possible*       |`dmy` `ico` `jpg` `jpeg` `lst` `png` `wss`|
+
+</summary>
+|Graphics 2D     |`kx2` `ppi` `shd`||
+|Graphics 3D     |`kx3` `mdl`||
+
+|Kind            |Common Formats   |CatSystem2 Formats|
+|:---------------|:----------------|:-----------------|
+|Config          |`cvs` `txt` `xml`|`dat` `tbl` |
+|Graphics        |`bmp` `cur` `otf` `ttf`|`anm` `hg2` `hg3`|
+|Script          |`js`       |`cst` `cstl` `fes`|
+|Media           |`avi` `mov` `mpg` `ogg` `wav` `wmv`|`tag`|
+|Binary          |                 |`kcs` `kx2` `kx3` `kxs`|
+|Graphics Adv.   ||`mdl` `ppi` `shd`|
+|Data            ||`qdb`  `zt`|
+|Unknown         ||`cnf` `psz`|
+
+|Kind            |Common Formats   |
+|:---------------|:----------------|
+|Config          |`dat` `cvs` `tbl` `txt` `xml`|
+|Graphics        |`anm` `bmp` `cur` `hg2` `hg3` `otf` `ttf`|
+|Media           |`avi` `mov` `mpg` `ogg` `wav` `wmv`|`tag`|
+|Script          |`cst` `cstl` `fes` `js`|
+|Binary          |`kcs` `kx2` `kx3` `kxs`|
+|Graphics Adv.   |`mdl` `ppi` `shd`|
+|Data            |`qdb`  `zt`|
+|Unknown         |`cnf` `psz`|
+
+
+|Script          |`js`       |`cst` `cstl` `fes`|
+|Media           |`avi` `mov` `mpg` `ogg` `wav`|`tag`|
+|Binary          |                 |`kcs` `kx2` `kx3` `kxs` `ppi`|
+|Particle        ||`mdl` `ppi` `shd`|
+|Data            ||`qdb` `zt`
+
+|Known Extensions|`.txt`, `.cvs`, `.dat`, `.xml`, `.js`, `.avi`, `.bmp`, `.cur`, `.mov`, `.mpg`, `.ogg`, `.otf`, `.ttf`|`.anm`, `.cnf`, `.cst`, `.cstl`, `.fes`, `.hg2`, `.hg3`, `.kcs`, `.kx2`, `.kx3`, `.mdl`, `.mot`, `.ppi`, `.psz`, `.qdb`, `.shd`, `.tag`, `.tbl`, `.zt`|
+
+|`image.int`|`.hg2`, `.hg3`, `.anm`|
+|`bg`,`se`,`pcm`
+`.hg3`, `.hg2`, `.zt`, `.dat`, `.list`, `.xml`, `.kcx`, `.ogg`, `.mov`, `.mpg`, `.txt`, `.cvs`, `.tbl`, `.fes`, `.cst`, `.cstl`, `.kcs`, `.mot`, `.ppi`, `.js`, `.kx2`
+
+`.txt`, `.cvs`, `.dat`, `.xml`, `.js`, `.avi`, `.bmp`, `.cur`, `.mov`, `.mpg`, `.ogg`, `.otf`, `.ttf`
+
+`.tbl`
+`.anm`, `.cnf`, `.cst`, `.cstl`, `.fes`, `.hg2`, `.hg3`, `.kcs`, `.kx2`, `.kx3`, `.mdl`, `.mot`, `.ppi`, `.psz`, `.qdb`, `.shd`, `.tag`, `.tbl`, `.zt`
+
+
+`.avi`, `.bmp`, `.cur`, `.cvs`, `.dat`, `.js`, `.mov`, `.mpg`, `.ogg`, `.otf`, `.ttf`, `.txt`, `.xml`
+`.ico`??, `.png`??, `.jpg`??
+
+`.wss`, `.lst`
+
+`.dmy`
+
+`.cnf`, `.psz`, 
+-->
