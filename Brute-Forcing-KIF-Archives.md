@@ -1,4 +1,4 @@
-# Brute Forcing Kifint Archive Encryption
+# Brute Forcing KIF Archive Encryption
 
 ⚠️ **WORK IN PROGRESS** ⚠️
 
