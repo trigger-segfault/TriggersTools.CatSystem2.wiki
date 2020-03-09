@@ -13,47 +13,29 @@ The CatSystem2 engine looks for 3 different key files in the install folder on l
 
 ```cs
 enum KeyFileType {
-    [Description("direct.dat")]
     Direct = 0,      // "direct.dat"
-    Key = 1,         // "key.dat"
+    Key = 1,         // "key.dat"  (requires volume serial number)
     Cs2DebugKey = 2, // "cs2_debug_key.dat"
 }
 class KeyFileGenerator {
-    #region Constants
-    // Filenames of different key types, hardcoded in CatSystem2
-    const string DirectFileName = "direct.dat";
-    const string KeyFileName = "direct.dat";
-    const string Cs2DebugKeyFileName = "direct.dat";
-
-    // Encountered with cs2_open.exe Toolset v4.01, not fully understood
-    // Likely used in the absence of /document/APP/v_code in startup.xml
-    const string DefaultVCode1  = "open_cs2";
-    //const string Cs2VCode1 = "cs2 V_CODE";
-    #endregion
-
-    #region GenerateTocSeed
-    // Same as used in KIFINT archives
-    // CRC-32/BZIP2 (but we negate after every byte, instead of at the end)
-    public static uint GenerateTocSeed(string vcode) {
-      unchecked {
-        uint crc = 0xffffffff;
-        for (int i = 0; i < vcode.Length; i++) {
-            crc ^= ((uint) vcode[i] << 24);
-            for (int j = 0; j < 8; j++) {
-                if ((crc & 0x80000000) != 0)
-                    crc = (crc << 1) ^ 0x04c11db7; // Polynomial
-                else
-                    crc <<= 1;
-            }
-            crc = ~crc;
-        }
-        return crc;
-      }
-    }
-    #endregion
-
+   
     // Because "key.dat" requires volume serial number, we can supply our own when not running on the target machine
     public static byte[] CreateKeyFile(KeyFileType keyType, [Optional] string vcode1, [Optional] uint? volumeSerialNumber) {
+
+        // Steps:
+        // 1. Create string using V_CODE1:
+        //   1.a Set string to V_CODE1 value
+        //   1.b (cs2_debug_key.dat) Append "@@--cs2-debug-key--@@"
+        // 2. Generate Seed for Mersenne Twister:
+        //   2.a GenerateTocSeed with new string (1.)
+        //   2.b (key.dat) Add volume serial number (volume with /Windows)
+        // 3. Generate Key File data:
+        //   3.a MersenneTwister.SetSeed with new Seed (2.)
+        //   3.b GenRand 16 UInt32 values (for key file data)
+        // 4. Encrypt Key File data:
+        //   4.a GenRand 16 more UInt32 values (for encryption key)
+        //   4.b Blowfish.SetKey with new 64-byte key
+        //   4.c Blowfish.Encrypt with key file data (3.b)
 
         // Encountered with cs2_open.exe Toolset v4.01, not fully understood
         // Likely used in the absence of /document/APP/v_code in startup.xml
@@ -107,9 +89,28 @@ class KeyFileGenerator {
         return keyFileData;
     }
 
+    // Same as used in KIFINT archives
+    // CRC-32/BZIP2 (but we negate after every byte, instead of at the end)
+    public static uint GenerateTocSeed(string vcode) {
+      unchecked {
+        uint crc = 0xffffffff;
+        for (int i = 0; i < vcode.Length; i++) {
+            crc ^= ((uint) vcode[i] << 24);
+            for (int j = 0; j < 8; j++) {
+                if ((crc & 0x80000000) != 0)
+                    crc = (crc << 1) ^ 0x04c11db7; // Polynomial
+                else
+                    crc <<= 1;
+            }
+            crc = ~crc;
+        }
+        return crc;
+      }
+    }
+
     // Get volume serial number on the target machine
     // Default volume is where /Windows is present
-    uint GetVolumeSerialNumber([Optional] string rootPathName) {
+    public static uint GetVolumeSerialNumber([Optional] string rootPathName) {
         if (rootPathName == null) {
             // Get serial number of volume where /Windows is present
             rootPathName = Environment.GetSpecialFolder(Environment.SpecialFolder.Windows);
@@ -131,7 +132,7 @@ class KeyFileGenerator {
     [DllImport("Kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private extern static bool GetVolumeInformation(
-        [In] string rootPathName, // only input
+        string rootPathName, // only input
         StringBuilder volumeNameBuffer,
         int volumeNameSize,
         out uint volumeSerialNumber,
