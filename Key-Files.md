@@ -67,7 +67,7 @@ static class Cs2KeyFile {
             vcode1 += "@@--cs2-debug-key--@@";
 
         // Use a CRC-32-style checksum (same as in KIF Archives) of vcode for Mersenne Twister seed
-        uint vcode1Seed = Util.GenerateTocSeed(vcode1String);
+        uint vcode1Seed = Util.GenerateTocSeed(vcode1);
         // Difference for "key.dat":  add volume serial number (of %WINDOWS% path)
         if (keyType == KeyFileType.Key)
             vcode1Seed += Util.GetVolumeSerialNumber();
