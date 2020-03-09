@@ -1,12 +1,16 @@
+# CatSystem2 Debug Mode
+
 Enabling debug mode in CatSystem2 games is relatively easy to do programmatically. Although it's possible to do with a hex editor, you'd need a search functionality to find the parts to modify.
 
 # Patching
 
-Big thanks to **[marcussacana's CatSceneEditor](https://github.com/marcussacana/CatSceneEditor)** as their program has the debug patcher that this tutorial is based on. The only thing that marcussacana got wrong is that you do **not** need to change the **V\_CODE**s associated with the Cs2 executable.
+Big thanks to [marcussacana/CatSceneEditor](https://github.com/marcussacana/CatSceneEditor) as their program was essential during the process of learning more about the CatSystem2 engine. The patch outlined in their program is relatively unchanged. Although it seems that you **do not** need to change the **V\_CODE**s associated with the Cs2 executable, and commenting out the `<v_code>` tag in `startup.xml` is also possibly unnecessary (but is still finicky).
 
 ## Validation
 
-There are two blocks of bytes in the CatSystem2 executable that are used to validate debug mode. The first appearance of each block must have the first byte replaced with `0xEB`, while the remaining bytes should stay the same.
+There are two blocks of bytes in the CatSystem2 executable that can be changed to forcefully enable debug mode. The first appearance of each block must have the first byte replaced with `0xEB`, while the remaining bytes should stay the same. The replacement of these bytes was determined by [marcussacana](https://github.com/marcussacana), who designed the debug patch in [marcussacana/CatSceneEditor](https://github.com/marcussacana/CatSceneEditor).
+
+These blocks are both assembly *conditional* jump instructions. These jumps are performed when a key file is found to be valid. Changing the first byte to `EB` changes the instruction to an *unconditional jump* (always jump without comparison). If the program does not jump at these instructions, you may encounter a message box saying the game installation is invalid (depending on translation).
 
 |Pattern|Replace with|
 |:--|:--|
@@ -15,7 +19,9 @@ There are two blocks of bytes in the CatSystem2 executable that are used to vali
 
 ## Debug Key
 
-CatSystem2 also requires a file in the installation directory which acts as *(you guessed it)* a key for enabling debug mode. The file: `cs2_debug_key.dat`, is 64 bytes long. It is the same file that comes with the **[Cs2 Toolset ![🇯🇵](https://i.imgur.com/A5zE07w.png)](http://cs2.suki.jp/download)**.
+CatSystem2 also requires a file in the installation directory which acts as *(you guessed it)* a key for enabling debug mode features. The file: `cs2_debug_key.dat`, is 64 bytes long. It is the same file that comes with the **[Cs2 Toolset ![🇯🇵](https://i.imgur.com/A5zE07w.png)](http://cs2.suki.jp/download)**.
+
+See [[Key Files]] for more information on what `cs2_debug_key.dat` is, and how you can generate one yourself. The key file provided here is publicly available and will only work with this patch, or a CatSystem2 Toolset executable.
 
 **The debug key is as follows:** [Download](https://github.com/trigger-death/TriggersTools.CatSystem2/blob/master/src/TriggersTools.CatSystem2.Patcher/Resources/CS2/cs2_debug_key.dat) <sup>(Download location may change in the future)</sup>
 
