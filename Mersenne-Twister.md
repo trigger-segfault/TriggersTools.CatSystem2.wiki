@@ -8,7 +8,7 @@
 
 Mersenne Twister randomization is used for generating 32-bit keys, that see use in other encryption methods, such as: [[Blowfish ciphers|Blowfish cipher]] and [[Beaufort ciphers|Beaufort cipher]].
 
-In [[KIF Archives|KIF Archive]], Mersenne Twister is used to generate the `"__key__.dat"` Offset and then Length fields, which are then seeded into Mersenne Twister again to encrypt file data with [[Blowfish ciphers|Blowfish cipher]].
+In [[KIF Archives|KIF Archive]], Mersenne Twister is seeded and used to generate the `"__key__.dat"` entry's Offset and then Length fields, which are then seeded into Mersenne Twister again to encrypt file data with a [[Blowfish cipher|Blowfish cipher]].
 
 ### Used By
 
