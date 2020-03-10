@@ -75,6 +75,87 @@ Using known sets of expected file names, extensions, and archive names as a mode
 * No character in Text ciphered with different keys can ever match (will fail at index 0 or match)
 
 
+## Decipher by Known File-Extensions
+
+If you know exactly what extensions to expect in an archive, then brute forcing each filename without Mersenne Twister should be the easiest method.
+
+For example, if we have `image.int`, we know to expect `anm`, `hg3`, and possibly `hg2` file extensions. Running guesses isn't even required because each extension is identifiable by the number at the end. `anm` ends in no number, `hg3` ends in `3`, and `hg2` ends in `2`. These will never be enciphered.
+
+For each file:
+* Get the length of the name, then compare the last letter.
+* From here we can then calculate the desired output's key through this statement:
+```cs
+key = 51 - ((Cipher.IndexOf(known) + Cipher.IndexOf(input[index]) + index) % 52);
+```
+Where `Cipher.IndexOf(char c)` refers to this expression:
+```cs
+cipherIndex = (c - (c<'a' ? 'A' : 'a'-Half));
+```
+
+### Example Code
+
+Here is an example function that finds the key of an enciphered filename with a known character, and then deciphers it.
+
+```cs
+public static class Beaufort {
+    const int Length   = 52;
+    const int Half     = 26;
+
+    public static bool TryFindCipher(byte[] input, byte[] output, int length,
+                                     int knownChar, int atIndex)
+    {
+        byte ci = input[atIndex];
+        byte co = knownChar;
+        // Make sure our input is as we expect, and contains decipherable characters
+        if ((ci >= 'A' && ((ci <= 'Z') || (ci >= 'a' && ci <= 'z'))) &&
+            (co >= 'A' && ((co <= 'Z') || (co >= 'a' && co <= 'z'))))
+        {
+            // Key = 51 - ((CIndex(known) + CIndex(input[index]) + index) % 52)
+            int outputCipherIndex = (co - (co<'a' ? 'A' : 'a'-Half));
+            int inputCipherIndex  = (ci - (ci<'a' ? 'A' : 'a'-Half));
+            int decipherIndex = (outputCipherIndex + inputCipherIndex + atIndex) % Length;
+
+            uint cipherKey = (uint) ((Length-1) - decipherIndex);
+            Cipher(input, output, length, cipherKey);
+            return true;
+        }
+        return false;
+    }
+
+    public static void Cipher(byte[] input, byte[] output, int length, uint key) {
+        // ...
+    }
+}
+```
+
+### Example Usage
+
+An example usage of the above for `Tama02s_4.hg3` would be:
+```cs
+class Program {
+    static void Main(string[] args) {
+        //SETUP:
+        const string OriginalName = "Tama02s_4.hg3";
+        byte[] original = Encoding.ASCII.GetBytes(OriginalName);
+        byte[] enciphered = new byte[original.Length];
+        byte[] deciphered = new byte[original.Length];
+
+        uint randKey = (uint) new Random().Next(0, 52);
+        Beaufort.Cipher(original, enciphered, original.Length, randKey);
+        string EncipheredName = Encoding.ASCII.GetString(enciphered);
+
+        //RUN:
+        int index_g = Array.LastIndexOf(original, (byte)'g');
+        Beaufort.TryFindCipher(enciphered, deciphered, original.Length, (byte)'g', index_g);
+        string DecipheredName = Encoding.ASCII.GetString(deciphered);
+        Console.WriteLine($"Original   = \"{OriginalName}\"");
+        Console.WriteLine($"Enciphered = \"{EncipheredName }\"");
+        Console.WriteLine($"Deciphered = \"{DecipheredName}\"");
+    }
+}
+```
+
+
 ## All Known File-Extensions
 
 |Kind            |CatSystem2 Formats           |Common Formats                     |
