@@ -8,7 +8,7 @@
 It was developed by **Windmill**, (owned by ARES Inc.), and released in 2008.<br/>
 Windmill's mascot character is **Manju**: ![Manju :3](https://i.imgur.com/X6YJhQR.png) who appears on the Cs2 icon.
 
-## Wiki Table of Contents
+## Wiki Main Pages
 
 * **[[General Info]]** - Important information to known before working with CatSystem2
 * **[[File Formats]]** - File Specifications and Decryption
