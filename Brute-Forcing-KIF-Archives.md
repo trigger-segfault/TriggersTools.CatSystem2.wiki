@@ -149,7 +149,7 @@ class Program {
         Beaufort.TryFindCipher(enciphered, deciphered, original.Length, (byte)'g', index_g);
         string DecipheredName = Encoding.ASCII.GetString(deciphered);
         Console.WriteLine($"Original   = \"{OriginalName}\"");
-        Console.WriteLine($"Enciphered = \"{EncipheredName }\"");
+        Console.WriteLine($"Enciphered = \"{EncipheredName}\"");
         Console.WriteLine($"Deciphered = \"{DecipheredName}\"");
     }
 }
