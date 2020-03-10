@@ -1,0 +1,27 @@
+# Mersenne Twister
+
+⚠️ **WORK IN PROGRESS** ⚠️
+
+[Mersenne Twister](https://en.wikipedia.org/wiki/Mersenne_Twister) is an extremely common Pseudo-Random number generator used by CatSystem2 for encryption, *and in-game graphics randomization.* CatSystem2 uses a [MT19937 ver.1999/10/29](http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/VERSIONS/C-LANG/991029/mt19937int.c) variant. This specific variant can be identified by the seeding operation, which performs 2 multiplications of `69069` (`0x10dcd`) on the seed for each value in the state.
+
+## Encryption
+
+Mersenne Twister randomization is used for generating 32-bit keys, that see use in other encryption methods, such as: [[Blowfish ciphers|Blowfish cipher]] and [[Beaufort ciphers|Beaufort cipher]].
+
+In [[KIF Archives|KIF Archive]], Mersenne Twister is used to generate the `"__key__.dat"` Offset and then Length fields, which are then seeded into Mersenne Twister again to encrypt file data with [[Blowfish ciphers|Blowfish cipher]].
+
+### Used By
+
+* [[KIF Archive]]
+* [[Key Files]]
+
+## Implementation
+
+The implementation of Mersenne Twister used by CatSystem2, is the 1999/10/29 version of `MT19937` developed by Makoto Matsumoto and Takuji Nishimura and made publicly available online below. It is very likely that these are the exact source files used in CatSystem2's code. In the assembly, there are multiple implementations of the same `Seed` functions for Real numbers and Integers, they each have their own static `mt` state fields, and there's also another Integer static implementation (identical as far as I can tell) inside the assembly.
+
+* **Integer values:** [mt19937int.c](http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/VERSIONS/C-LANG/991029/mt19937int.c)
+* **Real numbers:** [mt19937-1.c](http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/VERSIONS/C-LANG/991029/mt19937-1.c)
+* **MT 1999/10/29:** [Source Files](http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/VERSIONS/C-LANG/ver991029.html)
+* **Makoto Matsumoto:** [Homepage](http://www.math.sci.hiroshima-u.ac.jp/~m-mat/eindex.html)
+* [Mersenne Twister](https://en.wikipedia.org/wiki/Mersenne_Twister) on Wikipedia
+* [Untempering](https://www.maths.tcd.ie/~fionn/misc/mt.php#untempering) on maths.tcd.ie
