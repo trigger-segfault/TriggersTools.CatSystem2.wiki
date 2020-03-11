@@ -22,9 +22,9 @@ Until CZX images get their own dedicated page. The shared header between all 3 f
 |`uint32`|HeaderSize|Size of this header|
 |`uint16`|Width|Width of the image|
 |`uint16`|Height|Height of the image|
-|`uint16`|DepthBits|Number of bits per pixel, 24, 32, or 8 (indexed)|
+|`uint16`|DepthBits|Bits per pixel, 24, 32, or 8 (indexed)|
 |`uint16`|Unknown1|Unknown 4-byte value 1|
-|*...*|*Unknown remaining values and size*|
+|*???*|*...*|*Unknown remaining size/values*|
 
 ## Encryption/Compression
 
