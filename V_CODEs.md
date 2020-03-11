@@ -18,7 +18,7 @@ The Type, Name, (and optionally the Language), are used to obtain the resource f
 
 ## Decrypting
 
-**V\_CODE**s are decrypted using the **KEY\_CODE** and a [[Blowfish cipher|Ciphers and PRNGs#blowfish]]. First, take the **KEY\_CODE** byte array, and XOR each byte by `0xCD`. Then pass the modified **KEY\_CODE** to the Blowfish cipher as the key. Because Blowfish requires buffers to be a multiple of 8 bytes, make sure your **V\_CODE** byte array is a multiple of 8 bytes rounded up.
+**V\_CODE**s are decrypted using the **KEY\_CODE** and a [[Blowfish cipher]]. First, take the **KEY\_CODE** byte array, and XOR each byte by `0xCD`. Then pass the modified **KEY\_CODE** to the Blowfish cipher as the key. Because Blowfish requires buffers to be a multiple of 8 bytes, make sure your **V\_CODE** byte array is a multiple of 8 bytes rounded up.
 
 ### Code Sample
 
