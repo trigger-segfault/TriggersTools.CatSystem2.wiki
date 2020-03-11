@@ -8,10 +8,10 @@ Some knowledge about Kifint Archives as described on other pages is assumed to b
 
 * [[KIF Archive]]
 * [[V_CODEs]]
-* [[Ciphers and PRNGs]]
-* CRC-32
-* Mersenne Twister
-* Beaufort cipher
+* [[Encryption Methods]]
+* [[CRC-32/CS2|CRC‐32]]
+* [[Mersenne Twister]]
+* [[Beaufort cipher]]
 
 ## Overview
 
