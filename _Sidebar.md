@@ -3,7 +3,6 @@
 * **[[Home]]**
 * **[[General Info]]**
 * **[[File Formats]]**
-  * [[V\_CODEs]]
   * [[KIF Archive]]
   * [[HG‐2 Image]]
   * [[HG‐3 Image]]
@@ -11,6 +10,13 @@
   * [[CST Scene]]
   * [[FES Screen]]
   * [[ZT Package]]
+  * [[Key Files]]
+* **[[Encryption Methods]]**
+  * [[Blowfish cipher]]
+  * [[Beaufort cipher]]
+  * [[CRC-32|CRC‐32]]
+  * [[Mersenne Twister]]
+  * [[V\_CODEs]]
 * **[[Decompiling]]**
 * **[[Localization]]**
 * **[[Debug Mode]]**
