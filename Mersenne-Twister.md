@@ -15,6 +15,26 @@ In [[KIF Archives|KIF Archive]], Mersenne Twister is seeded and used to generate
 * [[KIF Archive]]
 * [[Key Files]]
 
+## In Code Examples:
+
+[Mersenne Twister](https://en.wikipedia.org/wiki/Mersenne_Twister) is a commonly used pseudorandom number generator. It is used during decryption for [[KIF Archive]]s in two different places to generate decryption keys and unobfuscate file names. Each use of Mersenne Twister first seeds the PRNG then generates **one** `uint32` value. After this, that seeded Mersenne Twister is no longer used.
+
+The exposed class structure during code samples using Mersenne Twister will look as such:
+
+```cs
+class MersenneTwister {
+    // Create a new initialized Mersenne Twister instance
+    public MersenneTwister(uint seed);
+
+    // Set the seed of a Mersenne Twister instance and generate a new 32-bit integer.
+    public uint SetSeed(uint seed);
+    public uint GenRand();
+
+    // Constructs and seeds a Mersenne Twister PRNG then generates one random value
+    public static uint GenRand(uint seed);
+}
+```
+
 ## Implementation
 
 The implementation of Mersenne Twister used by CatSystem2, is the 1999/10/29 version of `MT19937` developed by Makoto Matsumoto and Takuji Nishimura and made publicly available online below. It is very likely that these are the exact source files used in CatSystem2's code. In the assembly, there are multiple implementations of the same `Seed` functions for Real numbers and Integers, they each have their own static `mt` state fields, and there's also another Integer static implementation (identical as far as I can tell) inside the assembly.
