@@ -11,13 +11,14 @@ Pages marked with **✓** next to them have had the known extent of their file s
 |[[CST Scene]] **✓**|`.cst`|Message scene script|
 |[[FES Screen]] **✓**|`.fes`|Screen/menu script|
 |[[ZT Package]]|`.zt`|Packaged files that can be exported from in-game|
+|[[Key Files]] **✓**|`.dat`|Files to verify game authenticity or enable debug mode|
 
 ## Encryption/Compression
 
 |Wiki Page|Description
 |:--|:--|
 |[[V\_CODEs]]|Keys that are stored in CatSystem2 executable|
-|[[Ciphers and PRNGs]]|Documentation on common encryption methods and tools|
+|[[Encryption Methods]]|Documentation on common encryption methods and tools|
 |[[Zlib]]|The compression method used in files unless otherwise stated|
 
 ## Data Types
@@ -43,6 +44,6 @@ Although most types are listed as `uint32` in File Specifications, the TriggersT
 ### Important Notes
 
 * All `integer` and `boolean` types are read in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) format.
-* All `string` and `char[n]` types  are read with [Shift JIS (Codepage 932)](https://en.wikipedia.org/wiki/Shift_JIS) encoding.
+* All `string` and `char[n]` types are read with [[Shift JIS (Codepage 932)|Shift JIS]] encoding.
 * The `char[n]` type uses null characters as padding, so this type is essentially null terminated as well unless there are `n` bytes of non-null characters.
 * All compression is done with [Zlib](https://en.wikipedia.org/wiki/Zlib) unless otherwise specified.
