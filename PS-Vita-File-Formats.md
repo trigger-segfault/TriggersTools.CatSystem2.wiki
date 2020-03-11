@@ -8,9 +8,9 @@ Pages marked with **✓** next to them have had the known extent of their file s
 
 |Wiki Page|Magic|Description
 |:--|:--|:--|
-|[[CZ0 Image]]|`CZ0`|Least complex of 3 CZX image formats, with raw pixel data|
-|[[CZ1 Image]]|`CZ1`|More complex CZX image format,  with LZW compression, possibly for fonts|
-|[[CZ2 Image]]|`CZ2`|Most complex CZX image format, with LZW compression and deltafilter|
+|[[CZ0 Image]]|`CZ0`|Raw image, raw pixel data|
+|[[CZ1 Image]]|`CZ1`|Font image(?), LZW compression|
+|[[CZ2 Image]]|`CZ2`|Complex image, LZW compression and deltafiltering|
 
 ## Encryption/Compression
 
