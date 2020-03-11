@@ -32,7 +32,7 @@ Until CZX images get their own dedicated page. The shared header between all 3 f
 |:--|:--|
 |[LZW Compression](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Welch)|A universal lossless data compression algorithm|
 |[Delta encoding](https://en.wikipedia.org/wiki/Delta_encoding)|An encoding that uses the differences of preceding bytes|
-|[Elias gamma coding](https://en.wikipedia.org/wiki/Elias_gamma_coding)|A universal code encoding based on specific numbers|
+|[Elias gamma coding](https://en.wikipedia.org/wiki/Elias_gamma_coding)|A universal code encoding positive integers|
 
 ## Data Types
 
