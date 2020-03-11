@@ -19,7 +19,7 @@ Pages marked with **✓** next to them have had the known extent of their file s
 |:--|:--|
 |[[V\_CODEs]]|Keys that are stored in CatSystem2 executable|
 |[[Encryption Methods]]|Documentation on common encryption methods and tools|
-|[[Zlib]]|The compression method used in files unless otherwise stated|
+|[Zlib](https://en.wikipedia.org/wiki/Zlib)|The compression method used in files unless otherwise stated|
 
 ## Data Types
 
