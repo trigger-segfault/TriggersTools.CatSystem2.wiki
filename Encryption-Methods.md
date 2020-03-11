@@ -8,7 +8,6 @@ The methods listed below are known algorithms of encryption/decryption and obfus
 |[[Blowfish cipher]]|Symmetric cipher to encrypt CatSystem2 binary data.|
 |[[CRC‐32/CS2\|CRC‐32]]|Modified CRC-32 checksum to convert `V_CODE`s to seeds for Mersenne Twister.|
 |[[Mersenne Twister]]|Pseudo-Random number generator used to create random cipher keys.|
-|[[Ciphers and PRNGs]]|Old single page covering 
 
 ### Structures using Encryption
 
