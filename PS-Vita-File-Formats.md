@@ -12,6 +12,20 @@ Pages marked with **✓** next to them have had the known extent of their file s
 |[[CZ1 Image]]|`CZ1`|Font image(?), LZW compression|
 |[[CZ2 Image]]|`CZ2`|Complex image, LZW compression and deltafiltering|
 
+### CZX Header
+
+Until CZX images get their own dedicated page. The shared header between all 3 formats will be described here.
+
+|Data Type|Value|Description|
+|--:|:--|:--|
+|`char[4]`|"CZ[012]"|File Signature|
+|`uint32`|HeaderSize|Size of this header|
+|`uint16`|Width|Width of the image|
+|`uint16`|Height|Height of the image|
+|`uint16`|DepthBits|Number of bits per pixel, 24, 32, or 8 (indexed)|
+|`uint16`|Unknown1|Unknown 4-byte value 1|
+|*...*|*Unknown remaining values and size*|
+
 ## Encryption/Compression
 
 |Wiki Page|Description
