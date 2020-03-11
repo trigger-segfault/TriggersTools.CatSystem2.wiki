@@ -22,4 +22,4 @@ Pages marked with **✓** next to them have had the known extent of their file s
 
 ## Data Types
 
-See **[[File Formats]]** for basic information types.
+See **[[File Formats]]** for relevant basic information on CatSystem2 files.
