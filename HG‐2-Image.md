@@ -9,6 +9,9 @@ This header uses the same structure as [[HG-3 Image|HG‐3 Image]]'s header.
 |`char[4]`|"HG-2"|File Signature|
 |`uint32`|HeaderSize|Size of this header, always 12|
 |`uint32`|Version|HG-2 version number: `0x10`, `0x20`, or `0x25`|
+|*[[Frame\|HG‐2 Image#Frame Structure]][>]*|Frames|A find-by-offset set of frames for this image|
+
+### About Version
 
 The Version field is likely formatted as hex digits, but represented as a decimal version number.
 
@@ -20,7 +23,8 @@ The Version field is likely formatted as hex digits, but represented as a decima
 
 `StartPosition = stream.Position`
 
-## Frame
+
+## Frame Structure
 
 Version `0x10` HG-2 images have only one frame, and no ID. These have never been seen in the wild, but discovered in the assembly instructions for reading HG-2 images.
 
@@ -28,7 +32,7 @@ Version `0x10` HG-2 images have only one frame, and no ID. These have never been
 `StartPosition = stream.Position`<br/>
 `do while Frame.OffsetNext != 0`
 
-### Version >= 0x10
+### Version 0x10
 
 |Data Type|Value|Description|
 |--:|:--|:--|
@@ -42,12 +46,13 @@ Version `0x10` HG-2 images have only one frame, and no ID. These have never been
 |`uint32`|CompressedCmdLength|Compressed length of unrle copy cmd bits|
 |`uint32`|DecompressedCmdLength|Decompressed length of unrle copy cmd bits|
 
-### Version >= 0x20
+### Version 0x20
 
 Frame versions 0x20 and up include Version 0x10 data for **every** frame in the HG-2 image.
 
 |Data Type|Value|Description|
 |--:|:--|:--|
+|*[[Info 0x10\|HG‐2 Image#Version 0x10]]^*|*FrameInfo 1.0*|HG-2 version `0x10` frame info|
 |`uint32`|OffsetData|Offset from start of Version 0x20 to Image Data<br/>Can also be additional length of Frame structure<br/>Always >= `0x40`|
 |`uint32`|ID|Identifier for the frame used in game|
 |`uint32`|TotalWidth|Total width of the image with OffsetX applied|
@@ -57,16 +62,17 @@ Frame versions 0x20 and up include Version 0x10 data for **every** frame in the 
 |`bool32`|IsTransparent|True if transparency is used in the image|
 |`uint32`|OffsetNext|Offset from start of Version 0x10 to next frame<br/>Value is `0` if no more frames|
 
-### Version >= 0x25
+### Version 0x25
 
 |Data Type|Value|Description|
 |--:|:--|:--|
+|*[[Info 0x20\|HG‐2 Image#Version 0x20]]^*|*FrameInfo 2.0*|HG-2 version `0x10`+`0x20` frame info|
 |`int32`|BaseX|Horizontal center of the image, used for drawing in-game|
 |`int32`|BaseY|Vertical center of the image, used for drawing in-game|
 
 ### Image Data
 
-This always immediately precedes the Frame structure for Version == 0x10, otherwise it has an additional offset of `Frame.OffsetData`.
+This always immediately follows the Frame Info for Version == 0x10, otherwise it has an additional offset of `Frame.OffsetData`.
 
 `Position = StartPosition + 0x24 + Frame.OffsetData`
 
