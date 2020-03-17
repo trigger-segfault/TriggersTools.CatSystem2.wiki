@@ -1,6 +1,8 @@
-File Structure fully deciphered!
+File Structure fully deciphered! This format is really easy to read.
 
-This format is really easy to read.
+This is a script used for handling menus, and other screens visible in the game. Its script language behaves similar to [[CST Scene|CST Scene]] scripts.
+
+Apparently **FES** scripts are actually referred to as **FE Scripts**, where the **S** in the name is a shorthand for **Script**. *This will be corrected in the wiki later.*
 
 # File Structure
 
