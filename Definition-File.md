@@ -33,7 +33,7 @@ foo   "string value"
 /* bar  [string] */
 //bar   "commented out, ignored"
 
-/* dxversion  [int] [int] [int] */
+/* baz  [int] [int] [int] */
 baz   9 0 3
 ```
 
