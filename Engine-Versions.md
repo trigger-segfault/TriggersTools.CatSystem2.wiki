@@ -32,9 +32,9 @@ Below are the known executable File Versions of existing CatSystem2 games. Devel
 
 ## Version Differences
 
-CatSystem2 Toolset v3.01 (`2.6.1.67`) and up all contain V_CODE2 codes time encrypt [[KIF Archives|KIF Archive]]. Newer versions will usually have (at most) a higher build number: `Major.Minor.Revision.Build`. For example, NEKOPARA Vol.3 has a Version of `2.6.1.76`, *which is two revisions higher than the engine provided in the CatSystem2 toolset v4.01!*  This difference is enough for the added support of `.cstl` scenes, and leaps and bounds of improvements to localization support. The highest encountered version is `2.6.1.90` with Happiness 2, while most easily-accessible games have versions ranging between `2.6.1.67` and `2.6.1.76`
+CatSystem2 Toolset v3.01 (`2.6.1.67`) and up all contain V_CODE2 codes time encrypt [[KIF Archives|KIF Archive]]. Newer versions will usually have (at most) a higher build number: `Major.Minor.Revision.Build`. For example, NEKOPARA Vol.3 has a Version of `2.6.1.76`, *which is two builds higher than the engine provided in the CatSystem2 toolset v4.01!*  This difference is enough for the added support of `.cstl` scenes, and leaps and bounds of improvements to localization support. The highest encountered version is `2.6.1.90` with Happiness 2, while most easily-accessible games have versions ranging between `2.6.1.67` and `2.6.1.76`
 
-For the most part, you can run any game with slightly different engine versions, as long as they don’t depend on any newer features (when going down in revisions), or use outdated formats (when going up in revisions). For example, it's possible the added localization support in `2.6.1.76` may be problematic, as many files are now read in UTF-8 encoding. It’s unclear if the game can determine the difference.
+For the most part, you can run any game with slightly different engine versions, as long as they don’t depend on any newer features (when going down in builds), or use outdated formats (when going up in builds). For example, it's possible the added localization support in `2.6.1.76` may be problematic, as many files are now read in UTF-8 encoding. It’s unclear if the game can determine the difference.
 
 
 ## Modified Binaries
