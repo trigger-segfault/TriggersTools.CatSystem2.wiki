@@ -30,6 +30,27 @@ Below are the known executable File Versions of existing CatSystem2 games. Devel
 |`2.6.1.90` |Happiness 2 (JP)|
 
 
+## Known Version Timestamps
+
+**TODO: Correct from GMT-04:00**
+
+|Version    |Timestamp|
+|:----------|:--------|
+|`1.0.1.10` |Wed May 27 05:31:19 2009 <!-- 0x4A1D0867 , Toolset v2.00 -->
+|`2.6.1.67` |Thu Jan 09 04:19:16 2014 <!-- 0x52CE6994 , Toolset v3.01, Fruit (Steam) -->
+|`2.6.1.70` |Tue Jul 28 03:17:11 2015 <!-- 0x55B72C77 , Chiruchiru Pt1 Pt2 (Steam) -->
+|`2.6.1.72` |Fri Apr 15 06:06:14 2016 <!-- 0x5710BD16 , Eden (Steam)-->
+|`2.6.1.73` |Fri Jun 10 04:17:03 2016 <!-- 0x575A777F , Labyrinth (Steam) -->
+|`2.6.1.73` |Tue Jun 21 04:47:33 2016 <!-- 0x5768FF25 , Himawari Leisure Afterglow Melody (Steam) -->
+|`2.6.1.74` |Mon Aug 08 00:57:10 2016 <!-- 0x57A81126 , Toolset v4.01 -->
+|`2.6.1.76` |Tue May 02 05:30:12 2017 <!-- 0x590851A4 , Nekopara Vol.3 (JP) -->
+|`2.6.1.76` |Tue May 09 05:05:16 2017 <!-- 0x5911864C , Nekopara Vol.3 (Steam) -->
+|`2.6.1.76` |Sun Dec 03 22:39:30 2017 <!-- 0x5A24C372 , Newton -->
+|`2.6.1.80` |Sun Jun 03 23:04:45 2018 <!-- 0x5B14AC4D , ISLAND -->
+|`2.6.1.90` |Thu Jan 31 02:48:26 2019 <!-- 0x5C52A84A , Happiness 2 -->
+
+
+
 ## Version Differences
 
 CatSystem2 Toolset v3.01 (`2.6.1.67`) and up all contain V_CODE2 codes time encrypt [[KIF Archives|KIF Archive]]. Newer versions will usually have (at most) a higher build number: `Major.Minor.Revision.Build`. For example, NEKOPARA Vol.3 has a Version of `2.6.1.76`, *which is two builds higher than the engine provided in the CatSystem2 toolset v4.01!*  This difference is enough for the added support of `.cstl` scenes, and leaps and bounds of improvements to localization support. The highest encountered version is `2.6.1.90` with Happiness 2, while most easily-accessible games have versions ranging between `2.6.1.67` and `2.6.1.76`
