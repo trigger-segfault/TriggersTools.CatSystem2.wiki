@@ -14,9 +14,12 @@ Below are the known executable File Versions of existing CatSystem2 games. Devel
 |`1.0.1.10` |**CatSystem2 Toolset v2.00**|
 |`2.6.1.67` |**CatSystem2 Toolset v3.01**|
 |`2.6.1.67` |The Fruit of Grisaia (Steam)|
+|`2.6.1.70` |The Fruit of Grisaia (Denpasoft)|
 |`2.6.1.70` |Idol Magical Girl Chiru Chiru Michiru Part 1 (Steam)|
 |`2.6.1.70` |Idol Magical Girl Chiru Chiru Michiru Part 2 (Steam)|
 |`2.6.1.72` |The Eden of Grisaia (Steam)|
+|`2.6.1.72` |The Eden of Grisaia (Denpasoft)|
+|`2.6.1.72` |The Labyrinth of Grisaia (Denpasoft)|
 |`2.6.1.73` |The Labyrinth of Grisaia (Steam)|
 |`2.6.1.73` |The Leisure of Grisaia (Steam)|
 |`2.6.1.73` |The Afterglow of Grisaia (Steam)|
@@ -38,8 +41,9 @@ Below are the known executable File Versions of existing CatSystem2 games. Devel
 |:----------|:--------|
 |`1.0.1.10` |Wed May 27 05:31:19 2009 <!-- 0x4A1D0867 , Toolset v2.00 -->
 |`2.6.1.67` |Thu Jan 09 04:19:16 2014 <!-- 0x52CE6994 , Toolset v3.01, Fruit (Steam) -->
+|`2.6.1.70` |Wed Jul 08 00:10:44 2015 <!-- 0x559CA2C4 , Fruit (Denpasoft) -->
 |`2.6.1.70` |Tue Jul 28 03:17:11 2015 <!-- 0x55B72C77 , Chiruchiru Pt1 Pt2 (Steam) -->
-|`2.6.1.72` |Fri Apr 15 06:06:14 2016 <!-- 0x5710BD16 , Eden (Steam)-->
+|`2.6.1.72` |Fri Apr 15 06:06:14 2016 <!-- 0x5710BD16 , Eden (Steam) Labyrinth Eden (Denpasoft)-->
 |`2.6.1.73` |Fri Jun 10 04:17:03 2016 <!-- 0x575A777F , Labyrinth (Steam) -->
 |`2.6.1.73` |Tue Jun 21 04:47:33 2016 <!-- 0x5768FF25 , Himawari Leisure Afterglow Melody (Steam) -->
 |`2.6.1.74` |Mon Aug 08 00:57:10 2016 <!-- 0x57A81126 , Toolset v4.01 -->
