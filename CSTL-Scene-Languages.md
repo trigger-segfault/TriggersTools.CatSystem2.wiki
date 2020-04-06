@@ -8,14 +8,14 @@ Page is currently being written. WIP
 |--:|:--|:--|
 |`char[4]`|"CSTL"|File Signature|
 |`uint32`|Reserved?|Second half of `char[8]` signature?|
-|*[[FFInt\|CSTL Scene Language#FF-Encoded-Int]]*|LangCount|Number of languages in the Language Table table.|
-|*[[FFString\|CSTL Scene Language#FF-Encoded-String]][LangCount]*|Languages|Table of Languages present in Messages|
-|*[[FFInt\|CSTL Scene Language#FF-Encoded-Int]]*|Count|Number of localized message entries.|
-|*[[Message\|CSTL Scene Language#Message]][Count]*|Messages|Entries for every localizable message in a scene(?)|
+|*[[FFInt\|CSTL Scene Languages#FF-Encoded-Int]]*|LangCount|Number of languages in the Language Table table.|
+|*[[FFString\|CSTL Scene Languages#FF-Encoded-String]][LangCount]*|Languages|Table of Languages present in Messages|
+|*[[FFInt\|CSTL Scene Languages#FF-Encoded-Int]]*|Count|Number of localized message entries.|
+|*[[Message\|CSTL Scene Languages#Message]][Count]*|Messages|Entries for every localizable message in a scene(?)|
 
 <!--
-|*[[FFInt\|CSTL Scene Language#FF-Encoded-Int]]*|DialogueCount|Number of dialogue lines defined (per language)
-|*[[Dialogue\|CSTL Scene Language#Message]][DialogueCount]*|Dialogues|
+|*[[FFInt\|CSTL Scene Languages#FF-Encoded-Int]]*|DialogueCount|Number of dialogue lines defined (per language)
+|*[[Dialogue\|CSTL Scene Languages#Message]][DialogueCount]*|Dialogues|
 -->
 
 
@@ -55,11 +55,11 @@ uint ReadFFEncodedInt(BinaryReader reader) {
 
 ### FF Encoded String
 
-A UTF-8 string with a prefixed [[FF Encoded Int|CSTL Scene Language#FF-Encoded-Int]] length (in bytes).
+A UTF-8 string with a prefixed [[FF Encoded Int|CSTL Scene Languages#FF-Encoded-Int]] length (in bytes).
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|*[[FFInt\|CSTL Scene Language#FF-Encoded-Int]]*|Length|Length of String in bytes|
+|*[[FFInt\|CSTL Scene Languages#FF-Encoded-Int]]*|Length|Length of String in bytes|
 |*char[Length]*|String|A UTF8 string of *Length* bytes.|
 
 
@@ -67,16 +67,16 @@ A UTF-8 string with a prefixed [[FF Encoded Int|CSTL Scene Language#FF-Encoded-I
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|*[[FFInt\|CSTL Scene Language#FF-Encoded-Int]]*|Count|Number of Languages|
-|*[[FFString\|CSTL Scene Language#FF-Encoded-String]][Count]*|Languages|Lust of language names (i.e "en", "jp", "ch")|
+|*[[FFInt\|CSTL Scene Languages#FF-Encoded-Int]]*|Count|Number of Languages|
+|*[[FFString\|CSTL Scene Languages#FF-Encoded-String]][Count]*|Languages|Lust of language names (i.e "en", "jp", "ch")|
 
 
 ## Message Table
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|*[[FFInt\|CSTL Scene Language#FF-Encoded-Int]]*|Count|Number of message entries.|
-|*[[Message\|CSTL Scene Language#Message]][Count]*|Messages|Entries for every localizable message in a scene(?)|
+|*[[FFInt\|CSTL Scene Languages#FF-Encoded-Int]]*|Count|Number of message entries.|
+|*[[Message\|CSTL Scene Languages#Message]][Count]*|Messages|Entries for every localizable message in a scene(?)|
 
 ### Message
 
@@ -86,7 +86,7 @@ The index of the message in Localizations uses the language of the same index in
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|*[[MsgLang\|CSTL Scene Language#Message-Language]][LangCount]*|Localizations|Localizations of this message for each language|
+|*[[MsgLang\|CSTL Scene Languages#Message-Language]][LangCount]*|Localizations|Localizations of this message for each language|
 
 ### Message Language
 
@@ -94,6 +94,6 @@ Defines a Name (speaker) and content of the message for a specific language.
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|*[[FFString\|CSTL Scene Language#FF-Encoded-String]]*|Name|Message speaker, or empty string|
-|*[[FFString\|CSTL Scene Language#FF-Encoded-String]]*|Content|Message content|
+|*[[FFString\|CSTL Scene Languages#FF-Encoded-String]]*|Name|Message speaker, or empty string|
+|*[[FFString\|CSTL Scene Languages#FF-Encoded-String]]*|Content|Message content|
 
