@@ -8,6 +8,7 @@
   * [[HG‐3 Image]]
   * [[ANM Animation]]
   * [[CST Scene]]
+  * [[CSTL Localization|CSTL Scene Languages]]
   * [[FES Screen]]
   * [[ZT Package]]
   * [[Key Files]]
