@@ -9,6 +9,7 @@ Pages marked with **✓** next to them have had the known extent of their file s
 |[[HG‐3 Image]] **✓**|`.hg3`|Images with position info and multiple frames (v3)|
 |[[ANM Animation]] **✓**|`.anm`|Animation script for Images with multiple frames|
 |[[CST Scene]] **✓**|`.cst`|Message scene script|
+|[[CSTL Localization\|CSTL Scene Languages]]|`.cstl`|Localized CST Scene messages in UTF-8|
 |[[FES Screen]] **✓**|`.fes`|Screen/menu script|
 |[[ZT Package]]|`.zt`|Packaged files that can be exported from in-game|
 |[[Key Files]] **✓**|`.dat`|Files to verify game authenticity or enable debug mode|
