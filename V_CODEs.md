@@ -7,8 +7,10 @@ The Type, Name, (and optionally the Language), are used to obtain the resource f
 |Type|Name|Language|Description|
 |:--|:--|:--|:---|
 |KEY\_CODE|KEY|`0x0411`|Key to decrypt **V\_CODE**s|
-|V\_CODE|DATA|`0x0411`|Unknown usage. Often present in `config/startup.xml`|
+|V\_CODE|DATA|`0x0411`|Game validation. Often present in `config/startup.xml`|
 |V\_CODE2|DATA|`0x0411`|Used to decrypt [[KIF Archive]]s|
+
+**Note:** Although `0x0411` is the *expected* language, it is possible to use a different language (likely depending on the executable's language in **VS\_VERSION\_INFO**). This has been observed with the Grisaia no Kajitsu Steam localization. The executable even contains a comment from the program used to modify it. However this is non-standard, and not something necessarily worth checking unless you plan on overwriting the **V\_CODE**s and **KEY_CODE** resources of a game.
 
 ## Extracting
 
@@ -47,3 +49,32 @@ string DecryptVCode(byte[] vcode, byte[] keyCode) {
     return Encoding.ASCII.GetString(vcodeBuffer, 0, length);
 }
 ```
+
+## Structure of Codes
+
+The following information is only trivia. And not required for decryption.
+
+### KEY\_CODE
+
+**KEY\_CODE**s are often reused with games by the same developer. If not reused, then only changes a bit.
+
+The XOR applied to the **KEY\_CODE** isn't meaningless.  The XOR of `0xCD` will most often translate the code into plain ASCII or [[Shift JIS]] text. With this in mind. You can assume the *real* or *original* **KEY\_CODE** is that with the XOR applied after extraction.
+
+Likewise, the **V\_CODE**s will always decrypt to plain ASCII.
+
+Some examples of decrypted codes in plain text can be seen below.<br><sub>These will not be identified to any specific game</sub>
+
+|Resource|Decrypted|
+|:-|:-|
+|**KEY\_CODE**<br>`4EB94E404E5E4EAA-`<br>`4E884E8E4E5E4E82`| `フロントウイング`<br>*"furontouingu", AKA "Frontwing"*|
+|**KEY\_CODE**<br>`BAA4A3A9A0A4A1A1`|`windmill`<br>Commonly used by games that have not changed **KEY\_CODE**|
+
+### V\_CODEs
+
+**V\_CODE**s on the other hand, are always unique to each game, and even more so each *release* of a game.
+
+Decrypted **V\_CODE**s generally adhere to the same kind of pattern when converted to text: `DEV-XXXXXXXX`, *e.g. `WM-QU4L4341` <sub>(not a real code)</sub>*
+
+Where `DEV` is a 2-3 letter identifier of the developer, such as `WM` for Windmill, and `XXXXXXXX` is a string of 8 characters in the set of `[0-9A-Z]` *(always uppercase)*, such as `QU4L4341`. This 8-letter code could just be a randomly generated number, it's also possible that it represents a Base36, Base32 (where lookalike letters all map to the same value), or even Base 64 (assuming the lowercase letters are never reached, but unlikely).
+
+Identifying this pattern is unnecessary or more considered out of curiosity.
