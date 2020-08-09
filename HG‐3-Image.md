@@ -7,7 +7,7 @@ Some values unknown but still much more readable than other implementations
 The first 12 bytes of this header uses the same structure as [[HG-2 Image|HG‐2 Image]]'s header.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`char[4]`|"HG-3"|File Signature|
 |`uint32`|HeaderSize|Size of this header, always 12|
 |`uint32`|Version|HG-3 version number: `0x300`|
@@ -19,7 +19,7 @@ The Version field is likely formatted as hex digits, but represented as a decima
 
 |Hex     |Dec   |Includes|
 |:------:|:----:|:-------|
-|`0x300`|v3.00  |Only version, not actually checked by Cs2|
+|`0x300` |v3.00 |Only version, not actually checked by Cs2|
 
 `StartPosition = stream.Position`
 
@@ -36,7 +36,7 @@ Oftentimes, multiple frames are all stored in one image for Menu assets where ea
 The frame header tells us the ID of the frame, which CatSystem2 looks for, and the offset to the next the next frame in the HG-3 image, *if there is a next frame.*
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`uint32`|OffsetNext|Offset to the next frame|
 |`uint32`|ID|Identifier for the frame used in game|
 |*[[Tag\|HG‐3 Image#Frame Tag Structure]][>]*|Tags|A find-by-offset set of tags for this frame|
@@ -53,7 +53,7 @@ The frame header tells us the ID of the frame, which CatSystem2 looks for, and t
 Following the Frame Header, is a set of tags specific to the frame. Similar to Frame Header, each tag also has an OffsetNext that points to the next tag until there are no more in the frame. See [[Tags section|HG‐3 Image#Tags]] for the documented structure of all known tags.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`char[8]`|TagName|Name of the data structure following this tag|
 |`uint32`|OffsetNext|Offset to the next tag, `0` if no more tags in this frame|
 |`uint32`|Length|Length of this tag's data structure|
@@ -70,7 +70,7 @@ These are all the known tag types that can appear in a frame, some tags have a r
 `stdinfo` contains basic information about the frame, such as dimensions, bit depth, offset, etc. This tag must always be the first tag in a frame *(confirmed in assembly)*.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`uint32`|Width|Condensed width of the image (without transparency)|
 |`uint32`|Height|Condensed height of the image (without transparency)|
 |`uint32`|BitDepth|Number of bits per pixel, 24 or 32|
@@ -85,22 +85,23 @@ These are all the known tag types that can appear in a frame, some tags have a r
 
 ## Tag "img####"
 
-Where `####` is replaced with a four digit number, padded with zeros.<br/>
-A number other than `0000` has yet to be encountered, and it is unknown what this number is used for.<br/>
-The binaries for reading HG-3 images don't hardcode the tag as `img0000` so it must have some sort of use.
+Where `####` is replaced with a four digit number, padded with zeros. A number other than `0000` has never been observed.<br/>
+Each numbered tag contains one chunk of data for the same image. Each chunk defines a range of rows (scan lines) within said image.
+<!--, and it is unknown what this number is used for.<br/>
+The binaries for reading HG-3 images don't hardcode the tag as `img0000` so it must have some sort of use.-->
 
 Specifies a standard image type that both HG-2 and HG-3 images use.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
-|`uint32`|Reserved|Seems to always be zero<br/>Possibly related to next `img####` tag|
-|`uint32`|Height|Height of the image, same as Stdinfo.Height|
-|`uint32`|CompressedDataLength|Compressed length of unrle copy data|
-|`uint32`|DecompressedDataLength|Decompressed length of unrle copy data|
-|`uint32`|CompressedCmdLength|Compressed length of unrle copy cmd bits|
-|`uint32`|DecompressedCmdLength|Decompressed length of unrle copy cmd bits|
-|*byte[CompressedDataLength]*|UnrleData|Compressed unrle copy data|
-|*byte[CompressedCmdLength]*|UnrleCmd|Compressed unrle copy cmd bits|
+|--------:|:----|:----------|
+|`uint32`|RowStart|The starting row of the image chunk. (Only observed as zero)|
+|`uint32`|RowCount|The number of rows in the image chunk. (Only observed same as Stdinfo.Height)|
+|`uint32`|CompressedDataLength|Compressed length of Zero Run-length copy data|
+|`uint32`|DecompressedDataLength|Decompressed length of Zero Run-length copy data|
+|`uint32`|CompressedCmdLength|Compressed length of Zero Run-length copy command bits|
+|`uint32`|DecompressedCmdLength|Decompressed length of Zero Run-length copy command bits|
+|*byte[CompressedDataLength]*|RleData|Compressed Zero Run-length copy data|
+|*byte[CompressedCmdLength]*|RleCmd|Compressed Zero Run-length copy command bits|
 
 See [[HG‐X ProcessImage]] for how standard HG-2 and HG-3 image data is made readable.
 
@@ -112,7 +113,7 @@ Specifies JPEG compressed image file data, that can optionally be combined with 
 Unlike other tag structures, this structure requires the Tag.Length field.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |*byte[Tag.Length]*|JpegData|Raw JPEG file data|
 
 When combined with Tag `img_al`, all alpha bytes for the JPEG image overwritten by Tag `img_al`'s alpha bytes.
@@ -126,7 +127,7 @@ This tag is only looked for after reading an `img_jpg` tag.
 Unlike the output of Tag `img####` + [[HG‐X ProcessImage]], there is no padding for the stride of the alpha bytes.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`uint32`|CompressedLength|Compressed length of AlphaData bytes|
 |`uint32`|DecompressedLength|Decompressed length of AlphaData bytes|
 |*byte[CompressedLength]*|AlphaData|Zlib compressed alpha bytes, one byte per pixel|
@@ -139,7 +140,7 @@ Specifies WEBP image file data.
 Unlike other tag structures, this structure requires the Tag.Length field.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |*byte[Tag.Length]*|WebPData|Raw WEBP file data|
 
 
@@ -151,7 +152,7 @@ The `####` represents the ID of the attribute which is used to reference it in-g
 Specifies an **Attribute**, which is a set of coordinates, size, and color for drawing sprites on top of other sprites, such as the 💢 (anger) manpu.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`int32`|X|X coordinate of the attribute relative to the left of the current frame|
 |`int32`|Y|Y coordinate of the attribute relative to the top of the current frame|
 |`uint32`|Width|Width to draw the image with|
@@ -164,7 +165,7 @@ Specifies an **Attribute**, which is a set of coordinates, size, and color for d
 It is unknown what this tag specifies, but it is always present at the end of every frame's list of tags.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`uint32`|Type|Unknown, very rarely non-zero<br/>Other known value is `3`, found in CG menu images|
 
 
@@ -173,5 +174,5 @@ It is unknown what this tag specifies, but it is always present at the end of ev
 It is unknown what this tag specifies. This tag is very uncommon, and may only be present in newer commercial versions of the CatSystem2 engine.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`bool32`|Mode|Common in newer games, present on CG.<br/>Value is always `0` when present, defaults to `1`|
