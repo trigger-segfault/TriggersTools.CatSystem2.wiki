@@ -164,6 +164,8 @@ Specifies an **Attribute**, which is a set of coordinates, size, and color for d
 
 It is unknown what this tag specifies, but it is always present at the end of every frame's list of tags.
 
+(Possibly stands for Config Type, with the only basis being the existence of `<CONFIG><type>0</type></CONFIG>` being present in the game save's `setup.xml` file)
+
 |Data Type|Value|Description|
 |--------:|:----|:----------|
 |`uint32`|Type|Unknown, very rarely non-zero<br/>Other known value is `3`, found in CG menu images|
