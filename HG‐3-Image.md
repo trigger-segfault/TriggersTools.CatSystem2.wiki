@@ -69,6 +69,8 @@ These are all the known tag types that can appear in a frame, some tags have a r
 
 `stdinfo` contains basic information about the frame, such as dimensions, bit depth, offset, etc. This tag must always be the first tag in a frame *(confirmed in assembly)*.
 
+The tag name (`stdinfo`) possibly stands for "**St**an**d**ard **Info**".
+
 |Data Type|Value|Description|
 |--------:|:----|:----------|
 |`uint32`|Width|Condensed width of the image (without transparency)|
@@ -83,19 +85,23 @@ These are all the known tag types that can appear in a frame, some tags have a r
 |`int32`|BaseY|Vertical center of the image, used for drawing in-game|
 
 
+The IsTransparent field is referred to as a Transparency Specifier in 1990's/2000's standard image formats (like TIFF)
+
 ## Tag "img####"
 
 Where `####` is replaced with a four digit number, padded with zeros. A number other than `0000` has never been observed.<br/>
-Each numbered tag contains one chunk of data for the same image. Each chunk defines a range of rows (scan lines) within said image.
+Each numbered tag contains one slice of data for the same image. Each slice defines a range of rows (scan lines) within said image.
 <!--, and it is unknown what this number is used for.<br/>
 The binaries for reading HG-3 images don't hardcode the tag as `img0000` so it must have some sort of use.-->
 
-Specifies a standard image type that both HG-2 and HG-3 images use.
+The tag name (`img`####) stands for "**Im**a**g**e [**IDNo.**]".
+
+Specifies a standard image type that both HG-2 and HG-3 images use. The encoding is nearly if not *exactly* identical to what is described in [this patent, filed in the late 1988](https://patents.google.com/patent/US4982282A/en).
 
 |Data Type|Value|Description|
 |--------:|:----|:----------|
-|`uint32`|RowStart|The starting row of the image chunk. (Only observed as zero)|
-|`uint32`|RowCount|The number of rows in the image chunk. (Only observed same as Stdinfo.Height)|
+|`uint32`|RowStart|The starting row of the image slice. (Only observed as zero)|
+|`uint32`|RowCount|The number of rows in the image slice. (Only observed same as Stdinfo.Height)|
 |`uint32`|CompressedDataLength|Compressed length of Zero Run-length copy data|
 |`uint32`|DecompressedDataLength|Decompressed length of Zero Run-length copy data|
 |`uint32`|CompressedCmdLength|Compressed length of Zero Run-length copy command bits|
@@ -109,6 +115,8 @@ See [[HG‐X ProcessImage]] for how standard HG-2 and HG-3 image data is made re
 ## Tag "img\_jpg"
 
 Specifies JPEG compressed image file data, that can optionally be combined with [[Tag "img\_al"|HG‐3 Image#Tag-img_al]].
+
+The tag name (`img_jpg`) stands for "**Im**a**g**e **JP**E**G**".
 
 Unlike other tag structures, this structure requires the Tag.Length field.
 
@@ -124,6 +132,8 @@ When combined with Tag `img_al`, all alpha bytes for the JPEG image overwritten 
 Specifies image alpha data that is to be added to [[Tag "img\_jpg"|HG‐3 Image#Tag-img_jpg]].<br/>
 This tag is only looked for after reading an `img_jpg` tag.
 
+The tag name (`img_al`) stands for "**Im**a**g**e **Al**pha".
+
 Unlike the output of Tag `img####` + [[HG‐X ProcessImage]], there is no padding for the stride of the alpha bytes.
 
 |Data Type|Value|Description|
@@ -136,6 +146,8 @@ Unlike the output of Tag `img####` + [[HG‐X ProcessImage]], there is no paddin
 ## Tag "img\_wbp"
 
 Specifies WEBP image file data.
+
+The tag name (`img_wbp`) stands for "**Im**a**g**e **W**e**bP**".
 
 Unlike other tag structures, this structure requires the Tag.Length field.
 
@@ -157,14 +169,14 @@ Specifies an **Attribute**, which is a set of coordinates, size, and color for d
 |`int32`|Y|Y coordinate of the attribute relative to the top of the current frame|
 |`uint32`|Width|Width to draw the image with|
 |`uint32`|Height|Height to draw the image with|
-|`uint32`|Color|Color to draw the image with, Format: `#AARRGGBB`|
+|`uint32`|Color|Color to draw the image with, Format: `#AARRGGBB`<br/>**(TODO: reconfirm)**|
 
 
 ## Tag "cptype"
 
 It is unknown what this tag specifies, but it is always present at the end of every frame's list of tags.
 
-(Possibly stands for Config Type, with the only basis being the existence of `<CONFIG><type>0</type></CONFIG>` being present in the game save's `setup.xml` file)
+The tag name (`cptype`) likely stands for "**C**G **P**age **Type**", which would explain its appearance in CG menu thumbnails, only.
 
 |Data Type|Value|Description|
 |--------:|:----|:----------|
@@ -174,6 +186,8 @@ It is unknown what this tag specifies, but it is always present at the end of ev
 ## Tag "imgmode"
 
 It is unknown what this tag specifies. This tag is very uncommon, and may only be present in newer commercial versions of the CatSystem2 engine.
+
+The tag name (`imgmode`) likely stands for **Im**a**g**e **Mode**.
 
 |Data Type|Value|Description|
 |--------:|:----|:----------|
