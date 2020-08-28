@@ -1,5 +1,7 @@
 Format fully deciphered.
 
+The extension (`.int`) stands for "**Int**egrated File" (as shown from assembly log message: "統合ファイルオープン : %s")
+
 *This format has been fully known for a long time.*
 
 # File Structure
