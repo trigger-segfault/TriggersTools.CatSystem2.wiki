@@ -2,6 +2,8 @@ File Structure fully deciphered!
 
 Decompiling not guaranteed to be fully deciphered, need to play around with custom line type values.
 
+The structure and basic language syntax for Cat Scenes are slightly over 20 years old now, as they existed in the original CatSystem (1) engine in the late 1990's.
+
 # File Structure
 
 |Data Type|Value|Description|
