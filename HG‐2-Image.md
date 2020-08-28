@@ -1,11 +1,15 @@
 All values and versions are known, with exception to the 8 bytes before compressed length. The same as with [[HG-3 Image|HG‐3 Image]]'s `img####` tag.
 
+The file structure and image encoding for HG-2 Images is over 20 years old now, as they existed in the original CatSystem (1) engine in the late 1990's. And the image encoding is identified as the same encoding from [a patent filed in 1988](https://patents.google.com/patent/US4982282A/en).
+
+**NOTE:** The info listed for slices is an assumption based on the function of the HG-3 image encoding, and the PSVita image format. Multiple slices have never been encountered, so it is safe that possibility.
+
 # File Structure
 
 This header uses the same structure as [[HG-3 Image|HG‐3 Image]]'s header.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`char[4]`|"HG-2"|File Signature|
 |`uint32`|HeaderSize|Size of this header, always 12|
 |`uint32`|Version|HG-2 version number: `0x10`, `0x20`, or `0x25`|
@@ -35,23 +39,23 @@ Version `0x10` HG-2 images have only one frame, and no ID. These have never been
 ### Version 0x10
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |`uint32`|Width|Condensed width of the image (without transparency)|
 |`uint32`|Height|Condensed height of the image (without transparency)|
 |`uint32`|BitDepth|Number of bits per pixel, 24 or 32|
-|`uint32`|Reserved1|Unknown 4-byte value 1, seems to always be zero|
-|`uint32`|Reserved2|Unknown 4-byte value 2, seems to always be zero|
-|`uint32`|CompressedDataLength|Compressed length of unrle copy data|
-|`uint32`|DecompressedDataLength|Decompressed length of unrle copy data|
-|`uint32`|CompressedCmdLength|Compressed length of unrle copy cmd bits|
-|`uint32`|DecompressedCmdLength|Decompressed length of unrle copy cmd bits|
+|`uint32`|RowStart|The starting row of the image slice (only observed as zero)|
+|`uint32`|RowCount|The number of rows in the image slice (only observed same as zero)|
+|`uint32`|CompressedDataLength|Compressed length of Zero Run-length copy data|
+|`uint32`|DecompressedDataLength|Decompressed length of Zero Run-length copy data|
+|`uint32`|CompressedCmdLength|Compressed length of Zero Run-length copy command bits|
+|`uint32`|DecompressedCmdLength|Decompressed length of Zero Run-length copy command bits|
 
 ### Version 0x20
 
 Frame versions 0x20 and up include Version 0x10 data for **every** frame in the HG-2 image.
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |*[[Info 0x10\|HG‐2 Image#Version 0x10]]^*|*FrameInfo 1.0*|HG-2 version `0x10` frame info|
 |`uint32`|OffsetData|Offset from start of Version 0x20 to Image Data<br/>Can also be additional length of Frame structure<br/>Always >= `0x40`|
 |`uint32`|ID|Identifier for the frame used in game|
@@ -62,10 +66,13 @@ Frame versions 0x20 and up include Version 0x10 data for **every** frame in the 
 |`bool32`|IsTransparent|True if transparency is used in the image|
 |`uint32`|OffsetNext|Offset from start of Version 0x10 to next frame<br/>Value is `0` if no more frames|
 
+
+The IsTransparent field is referred to as a Transparency Specifier in 1990's/2000's standard image formats (like TIFF)
+
 ### Version 0x25
 
 |Data Type|Value|Description|
-|--:|:--|:--|
+|--------:|:----|:----------|
 |*[[Info 0x20\|HG‐2 Image#Version 0x20]]^*|*FrameInfo 2.0*|HG-2 version `0x10`+`0x20` frame info|
 |`int32`|BaseX|Horizontal center of the image, used for drawing in-game|
 |`int32`|BaseY|Vertical center of the image, used for drawing in-game|
@@ -77,8 +84,8 @@ This always immediately follows the Frame Info for Version == 0x10, otherwise it
 `Position = StartPosition + 0x24 + Frame.OffsetData`
 
 |Data Type|Value|Description|
-|--:|:--|:--|
-|*byte[CompressedDataLength]*|UnrleData|Compressed unrle copy data|
-|*byte[CompressedCmdLength]*|UnrleCmd|Compressed unrle copy cmd bits|
+|--------:|:----|:----------|
+|*byte[CompressedDataLength]*|RleData|Compressed Zero Run-length copy data|
+|*byte[CompressedCmdLength]*|RleCmd|Compressed Zero Run-length copy command bits|
 
 See [[HG‐X ProcessImage]] for how standard HG-2 and HG-3 image data is made readable.
