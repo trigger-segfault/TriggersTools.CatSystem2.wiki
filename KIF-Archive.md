@@ -1,6 +1,7 @@
 Format fully deciphered.
 
-The extension (`.int`) stands for "**Int**egrated File" (as shown from assembly log message: "統合ファイルオープン : %s")
+The extension (`.int`) stands for "**Int**egrated File" (as shown from assembly log message: "統合ファイルオープン : %s").<br/>
+As such, the file signature (`KIF`) likely stands for "**k**clib **I**ntegrated **F**ile".
 
 *This format has been fully known for a long time.*
 
