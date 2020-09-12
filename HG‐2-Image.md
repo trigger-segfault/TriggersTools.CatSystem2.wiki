@@ -2,8 +2,7 @@ All values and versions are known, with exception to the 8 bytes before compress
 
 The file structure and image encoding for HG-2 Images is over 20 years old now, as they existed in the original CatSystem (1) engine in the late 1990's. And the image encoding is identified as the same encoding from [a patent filed in 1988](https://patents.google.com/patent/US4982282A/en).
 
-**NOTE:** The info listed for slices is an assumption based on the function of the HG-3 image encoding, and the PSVita image format. Multiple slices have never been encountered, so it is safe that possibility.
-
+**NOTE:** Although HG-2 shares the same set of 6 fields with HG-3 for its native image encoding, these fields are ignored by CatSystem 2 *(and presumably 1)* in assembly. Thus HG-2 images **do not** support multiple slices for a single image.
 # File Structure
 
 This header uses the same structure as [[HG-3 Image|HG‐3 Image]]'s header.
@@ -14,6 +13,9 @@ This header uses the same structure as [[HG-3 Image|HG‐3 Image]]'s header.
 |`uint32`|HeaderSize|Size of this header, always 12|
 |`uint32`|Version|HG-2 version number: `0x10`, `0x20`, or `0x25`|
 |*[[Frame\|HG‐2 Image#Frame Structure]][>]*|Frames|A find-by-offset set of frames for this image|
+
+
+**Note:** Version is read as a `uint16`
 
 ### About Version
 
@@ -38,13 +40,15 @@ Version `0x10` HG-2 images have only one frame, and no ID. These have never been
 
 ### Version 0x10
 
+**Note:** BitDepth is read as a `uint16` - Looking at GARbo's implementation, they list the fiend as u16 BPP followed by u16 Depth. But use of this has not yet been observed in assembly. If it does have significance, then it may be similar to the 'Planes' field used by bitmaps, or unlikely but may be used for actual slice implementation.
+
 |Data Type|Value|Description|
 |--------:|:----|:----------|
 |`uint32`|Width|Condensed width of the image (without transparency)|
 |`uint32`|Height|Condensed height of the image (without transparency)|
 |`uint32`|BitDepth|Number of bits per pixel, 24 or 32|
-|`uint32`|RowStart|The starting row of the image slice (only observed as zero)|
-|`uint32`|RowCount|The number of rows in the image slice (only observed same as zero)|
+|`uint32`|Reversed1|Unused, not supported *(would be the slice index)*|
+|`uint32`|Reserved2| Unused, not supported *(would be the slice length)* |
 |`uint32`|CompressedDataLength|Compressed length of Zero Run-length copy data|
 |`uint32`|DecompressedDataLength|Decompressed length of Zero Run-length copy data|
 |`uint32`|CompressedCmdLength|Compressed length of Zero Run-length copy command bits|
