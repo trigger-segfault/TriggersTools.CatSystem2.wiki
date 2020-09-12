@@ -96,12 +96,12 @@ The binaries for reading HG-3 images don't hardcode the tag as `img0000` so it m
 
 The tag name (`img`####) stands for "**Im**a**g**e [**IDNo.**]".
 
-Specifies a standard image type that both HG-2 and HG-3 images use. The encoding is nearly if not *exactly* identical to what is described in [this patent, filed in the late 1988](https://patents.google.com/patent/US4982282A/en).
+Specifies a standard image type that both HG-2 and HG-3 images use. The encoding is nearly if not *exactly* identical to what is described in [this patent, filed in 1988](https://patents.google.com/patent/US4982282A/en).
 
 |Data Type|Value|Description|
 |--------:|:----|:----------|
-|`uint32`|RowStart|The starting row of the image slice. (Only observed as zero)|
-|`uint32`|RowCount|The number of rows in the image slice. (Only observed same as Stdinfo.Height)|
+|`uint32`|SliceStart|The starting row of the image slice. (Only observed as zero)|
+|`uint32`|SliceLength|The number of rows in the image slice. (Only observed as Stdinfo.Height)|
 |`uint32`|CompressedDataLength|Compressed length of Zero Run-length copy data|
 |`uint32`|DecompressedDataLength|Decompressed length of Zero Run-length copy data|
 |`uint32`|CompressedCmdLength|Compressed length of Zero Run-length copy command bits|
