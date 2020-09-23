@@ -44,6 +44,7 @@ This has been proven by changing one `>=` to `>` and exactly **one** byte in the
 ### External links
 
 * [CatSystem2 Manual: Script types](http://cs2.suki.jp/manual/system/scr.html)
+* [CatSystem2 Toolset: Download](http://cs2.suki.jp/download)
 
 
 ***
