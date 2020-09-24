@@ -1,6 +1,6 @@
 # PS Vita File Formats
 
-⚠️ **WORK IN PROGRESS** ⚠️
+> *🚧 This page is a work in progress*
 
 Not much work has been done in this area, but currently 3 existing image formats used for PS Vita CatSystem2 games are known:
 
@@ -26,7 +26,7 @@ Until CZX images get their own dedicated page. The shared header between all 3 f
 |`uint16`|Unknown1|Unknown 4-byte value 1|
 |*???*|*...*|*Unknown remaining size/values*|
 
-## Encryption/Compression
+## Encryption and compression
 
 |Wiki Page|Description
 |:--|:--|
@@ -34,6 +34,6 @@ Until CZX images get their own dedicated page. The shared header between all 3 f
 |[Delta encoding](https://en.wikipedia.org/wiki/Delta_encoding)|An encoding that uses the differences of preceding bytes|
 |[Elias gamma coding](https://en.wikipedia.org/wiki/Elias_gamma_coding)|A universal code encoding positive integers|
 
-## Data Types
+## Data types
 
-See **[[File Formats]]** for relevant basic information on CatSystem2 files.
+See **[[File Formats#Data types]]** for relevant basic information on CatSystem2 files and data types.
