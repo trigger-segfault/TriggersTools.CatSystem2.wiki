@@ -1,10 +1,10 @@
 # Brute Forcing KIF Archive Encryption
 
-⚠️ **WORK IN PROGRESS** ⚠️
+> *🚧 This page is a work in progress*
 
 Some knowledge about Kifint Archives as described on other pages is assumed to be known when explaining the topics on this page.
 
-### Terms
+### Terminology
 
 * [[KIF Archive]]
 * [[V_CODEs]]
@@ -46,7 +46,7 @@ BUT, if you test a known V\_CODE2 that results in 100% expected deciphered filen
 * The inclusion of Upper and lowercase letters simplifies things, because an extension with upper and lowercase characters is almost always unexpected.
 * Numbers and other symbols are constant and unchanged in the Beaufort cipher, so they can be used to guess the original filename.
 
-# Scoring Accuracy
+# Scoring accuracy
 
 There is no guaranteed solution to determining the the validity of the resulting filename, but there are many assumptions that can be worked off of in most scenarios.
 
@@ -56,11 +56,11 @@ There is no guaranteed solution to determining the the validity of the resulting
 * Comparing the name.
 * Non alpha characters are important giveaways.
 
-## The Biggest Hack
+## The biggest hack
 
 * Compare resulting order to alpha-numeric (win32) order of each item in the archive.
 
-## Machine Learning
+## Machine learning (why not)
 
 Using known sets of expected file names, extensions, and archive names as a model, Machine Learning could be a viable, *albeit over-complicated*, approach to identifying what constitutes a "correct deciphered filename."
 
@@ -75,7 +75,7 @@ Using known sets of expected file names, extensions, and archive names as a mode
 * No character in Text ciphered with different keys can ever match (will fail at index 0 or match)
 
 
-## Decipher by Known File-Extensions
+## Decipher by known file-extensions
 
 If you know exactly what extensions to expect in an archive, then brute forcing each filename without Mersenne Twister should be the easiest method.
 
@@ -92,7 +92,7 @@ Where `Cipher.IndexOf(char c)` refers to this expression:
 cipherIndex = (c - (c<'a' ? 'A' : 'a'-Half));
 ```
 
-### Example Code
+### Example code
 
 Here is an example function that finds the key of an enciphered filename with a known character, and then deciphers it.
 
@@ -128,7 +128,7 @@ public static class Beaufort {
 }
 ```
 
-### Example Usage
+### Example usage
 
 An example usage of the above for `Tama02s_4.hg3` would be:
 ```cs
@@ -156,7 +156,7 @@ class Program {
 ```
 
 
-## All Known File-Extensions
+## Known file extensions
 
 |Kind            |CatSystem2 Formats           |Common Formats                     |
 |:---------------|:----------------------------|:----------------------------------|
