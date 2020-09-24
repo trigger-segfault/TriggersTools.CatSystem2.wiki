@@ -5,7 +5,7 @@ Transplanting an engine is the process of changing, upgrading, or swapping the i
 This also has the benefit of being less of a legal 'gray area' for copyright, as diff patches would not be adding game content from other sources/versions (besides that of the target engine).
 
 
-> *🚧 This page is a work in progress
+> *🚧 This page is a work in progress*
 
 ## Goals of Transplanting
 
