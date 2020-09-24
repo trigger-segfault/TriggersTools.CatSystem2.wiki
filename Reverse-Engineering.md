@@ -2,6 +2,8 @@
 
 This page is the dedicated home to documenting knowledge about, and reverse engineering of the CatSystem2 `cs2.exe` and `cs2_open.exe` assemblies.
 
+> *🚧 This page is a work in progress*
+
 ## Tools
 
 The information documented here was found using the following decompiler and debugger tools:
