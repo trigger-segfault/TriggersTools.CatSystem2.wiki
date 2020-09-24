@@ -6,13 +6,15 @@ The CatSystem2 engine looks for 3 different key files in the install folder on l
 
 Each key file is 64 bytes long, and generated with slightly different methods. All key files are generated using the game's `V_CODE` value.
 
+**Note:** The keys, `key_com.dat` and `cs2_gk.dat` are not used in modern CatSystem2 versions. Last appearance was around 2010.
+
 |Filename           |Usage|Difference|
 |:------------------|:----|:---------|
-|`direct.dat`       |Launch game without a CD<br/>*`/document/APP/direct` is `1`*|*(base behavior)*|
-|`key.dat`          |Launch game from CD install<br/>*when not direct launch*|Add serial number to `TocSeed`<br/>*(for volume of `%WINDOWS%` path)*
+|`direct.dat`|Launch game without a CD<br/>*`/document/APP/direct` is `1`*|*(base behavior)*|
+|`key.dat`|Launch game from CD install<br/>*when not direct launch*|Add serial number to `TocSeed`<br/>*(for volume of `%WINDOWS%` path)*
 |`cs2_debug_key.dat`|Enable debug mode features<br/>*(always checked)*|Append `"@@--cs2-debug-key--@@"`<br/>to `V_CODE`|
-|`key_com.dat`|Common key used before `direct.dat` key|Append `"@@--cs2-common-key--@@"`<br/>to `V_CODE`|
-|`cs2_gk.dat`|Global key with exe hashes to prevent tampering|Unknown (see notes below)
+|`key_com.dat` **(old)**|Common key used before `direct.dat` key|Append `"@@--cs2-common-key--@@"`<br/>to `V_CODE`|
+|`cs2_gk.dat` **(old)** |Global key with exe hashes to prevent tampering|Unknown (see notes below)
 
 Unlike `key.dat` with its required volume serial number, both `direct.dat` and `cs2_debug_key.dat` are a constant for each game (`V_CODE`).
 
