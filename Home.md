@@ -8,7 +8,16 @@
 It was developed by **Windmill**, (owned by ARES Inc.), and released in 2008.<br/>
 Windmill's mascot character is **Manju**: ![Manju :3](https://i.imgur.com/X6YJhQR.png) who appears on the Cs2 icon.
 
-## Wiki Main Pages
+***
+
+> *🔦 __The Wiki Home and sidebar Table of Contents is outdated__*<br>
+> *Many new and completed Wiki pages __still__ have no links leading to them.*<br>
+> *Use the __Pages List__ in the sidebar for a complete look at the Wiki and latest information.*
+
+***
+
+
+## Wiki main pages
 
 * **[[General Info]]** - Important information to known before working with CatSystem2
 * **[[File Formats]]** - File Specifications and Decryption
@@ -17,8 +26,12 @@ Windmill's mascot character is **Manju**: ![Manju :3](https://i.imgur.com/X6YJhQ
 * **[[Localization]]** - Hurdles when translating Cs2 games
 * **[[Debug Mode]]** - Patching Cs2 games to activate in-game debugging tools
 * **[[Shift JIS]]** - Notes on the Japanese character encoding used by CatSystem2
+* **[[Tools and Programs|Category: Tools]]** - Comprehensive list of known tools for CatSystem, and individual pages documenting them
+* **[[Engine Transplants]]** - Ongoing study of modifying game internals with newer CS2 engine versions, for localization and compatibility
 
-## Games Tested Against
+### Games tested against
+
+> *🚧 This list needs updating, at least 20 different samples of CatSystem games and trials have been inspected since*
 
 This is a list of all games that have been involved in testing of the CatSystem2 library, which helps improve knowledge of the file formats and other functionality.
 
@@ -29,21 +42,23 @@ This is a list of all games that have been involved in testing of the CatSystem2
 * **[Grisaia no Meikyuu](https://vndb.org/v7723)** - `.hg3` images, `.cst` scripts, Debug Mode, [Msg. RNG](https://youtu.be/oS6jlOWyQA8), [Spr. Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
 * **[All Grisaias (not PT)](https://vndb.org/v5154)** - `.hg3` images, [Spr. Viewer](https://github.com/trigger-death/GrisaiaSpriteViewer)
 
-# Helpful Resources
+## Helpful resources
 
 * **[Windmill Wikipedia](https://en.wikipedia.org/wiki/Windmill_(company))**
 * **[Hacking the Grisaia](http://www.doddlercon.com/main/?p=171)** - Localization
 
-### Useful Projects
+### Useful projects
 
 * **[morkt/GARbro > CatSystem](https://github.com/morkt/GARbro/tree/master/ArcFormats/CatSystem)** - Visual Novels resource browser
 * **[marcussacana/CatSceneEditor](https://github.com/marcussacana/CatSceneEditor)** - Scene Editor and Debug Patcher
 * **[Inori/FuckGalEngine > CatSystem2](https://github.com/Inori/FuckGalEngine/tree/master/CatSystem2)**
 * **[regomne/chinesize > CatSystem2](https://github.com/regomne/chinesize/tree/master/CatSystem2)**
+* **[trigger-segfault/GrisaiaExtractor](https://github.com/trigger-segfault/GrisaiaExtractor)**
+* **[trigger-segfault/GrisaiaSpriteViewer](https://github.com/trigger-segfault/GrisaiaSpriteViewer)**
 * **[Doddler's Kamikaze Tools](http://www.doddlercon.com/main/?p=120)** - Localization tools
 * **[asmodean's exkifint & hgx2bmp](http://asmodean.reverse.net/pages/exkifint.html)**
 
-### Japanese Links ![🇯🇵](https://i.imgur.com/A5zE07w.png)
+### Japanese links ![🇯🇵](https://i.imgur.com/A5zE07w.png)
 
 If you cannot read Japanese, then it is recommended to view these links with Google Chrome. You may also use Google Translate's webpage translation service, but Google Chrome is faster and has the ability to turn on and off translations. It's important to note that when viewing the translated CatSystem2 manual, whitespace will not always be correct. You should turn off and on translations to compare how the whitespace should actually be when reading the documentation.
 
