@@ -1,8 +1,10 @@
 # CatSystem2 Script Formats
 
+> *🚧 This page is a work in progress*
+
 There are many custom script/config formats in CatSystem2, and interestingly enough, they almost all run under the same basic set of rules. (even if many are ignored)
 
-## Known Script Formats
+## Known script formats
 
 CatSystem2 makes use of a few different script formats, such as:
 
