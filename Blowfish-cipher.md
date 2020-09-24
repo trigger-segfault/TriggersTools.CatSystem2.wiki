@@ -1,6 +1,6 @@
-# Blowfish Cipher
+# Blowfish cipher
 
-⚠️ **WORK IN PROGRESS** ⚠️
+> *🚧 This page is a work in progress*
 
 [Blowfish](https://en.wikipedia.org/wiki/Blowfish_(cipher)) is a symmetric cipher algorithm that works in block sizes of 8 bytes. The encrypted and decrypted data is always the of the same length. It is used to decrypt [[V_CODEs]] and [[KIF Archive]] entries/entry data, encrypt [[Key Files]], and presumably more...
 
@@ -10,11 +10,11 @@ Because Blowfish works in blocks of 8 bytes, the cipher may only decrypt lengths
 * For [[KIF Archive]]s, any remaining bytes are not passed when decrypted.
 * For [[V\_CODEs]], the **V\_CODE** data buffer size must be rounded up to the next 8 bytes in size. (with zero-padding)
 
-### Blowfish Initial values
+### Blowfish initial values
 
 The initial values of the Blowfish cipher are the [HEX digits of pi](https://gist.github.com/retrohacker/e5fff72b7b75ee058924) in order, from the start of the passes array (`PArray`) to the end of the substitution boxes (`SBlocks`).
 
-## In Code Examples
+## Code examples
 
 The exposed class structure during code samples using Blowfish will look as such:
 
@@ -32,7 +32,14 @@ class Blowfish {
 }
 ```
 
-## See Also
 
-* [Blowfish (cipher)](https://en.wikipedia.org/wiki/Blowfish_(cipher)) on Wikipedia
-* [First 8366 HEX digits of pi](https://gist.github.com/retrohacker/e5fff72b7b75ee058924)
+## See also
+
+* [[KIF Archive]]
+* [[V\_CODEs]]
+* [[Key Files]]
+
+### External links
+
+* [Wikipedia: Blowfish (cipher)](https://en.wikipedia.org/wiki/Blowfish_(cipher)) on Wikipedia
+* [retrohacker: First 8366 HEX digits of pi](https://gist.github.com/retrohacker/e5fff72b7b75ee058924)
