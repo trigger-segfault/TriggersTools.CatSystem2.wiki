@@ -1,6 +1,6 @@
 # Engine Transplants
 
-Transplanting an engine is the process of changing, upgrading, or swapping the internal 'functions' (or 'brain') of a CatSystem2 visual novel, while still retaining the game 'content' (or 'personality'). Similar to porting to another engine/platform, but realistically a 1-man job, requiring very few changes to game files.
+Transplanting an engine is the process of changing, upgrading, or swapping the internal 'functions' (or 'body') of a CatSystem2 visual novel, while still retaining the game 'content' (or 'personality'). Similar to porting to another engine/platform, but realistically a 1-man job, requiring very few changes to game files.
 
 This also has the benefit of being less of a legal 'gray area' for copyright, as diff patches would not be adding game content from other sources/versions (besides that of the target engine).
 
