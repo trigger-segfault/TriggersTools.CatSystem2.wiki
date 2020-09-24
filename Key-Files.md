@@ -11,8 +11,21 @@ Each key file is 64 bytes long, and generated with slightly different methods. A
 |`direct.dat`       |Launch game without a CD<br/>*`/document/APP/direct` is `1`*|*(base behavior)*|
 |`key.dat`          |Launch game from CD install<br/>*when not direct launch*|Add serial number to `TocSeed`<br/>*(for volume of `%WINDOWS%` path)*
 |`cs2_debug_key.dat`|Enable debug mode features<br/>*(always checked)*|Append `"@@--cs2-debug-key--@@"`<br/>to `V_CODE`|
+|`key_com.dat`|Common key used before `direct.dat` key|Append `"@@--cs2-common-key--@@"`<br/>to `V_CODE`|
+|`cs2_gk.dat`|Global key with exe hashes to prevent tampering|Unknown (see notes below)
 
 Unlike `key.dat` with its required volume serial number, both `direct.dat` and `cs2_debug_key.dat` are a constant for each game (`V_CODE`).
+
+### Notes on cs2\_gk.dat
+
+Support for this key has never been encountered in assembly. However the file has appeared in a select number of trial games, like Djibril 4. This does not follow the typical 64-byte format of other keys.
+
+|Data Type|Value     |Description|
+|--------:|:---------|:----------|
+|`char[32]`|Cs2File  |Filename of cs2.exe for this game|
+|`byte[16]`|Cs2Hash  |Unknown 16-byte hash of Cs2File file. May be SHA1, but extra layers would be applied|
+|`char[32]`|InstallFile|Filename of install.exe for this game|
+|`byte[16]`|InstallHash  |Unknown 16-byte hash of InstallFile file. May be SHA1, but extra layers would be applied|
 
 
 ## Generation
@@ -22,6 +35,7 @@ These are the outlined steps required in creating a key file, however a Code Exa
 1. **Create string using V\_CODE1:**
     1. Set string to V\_CODE1 value
     2. (cs2_debug_key.dat) Append "@@--cs2-debug-key--@@"
+    3. (key_com.dat) Append "@@--cs2-common-key--@@"
 2. **Generate Seed for Mersenne Twister:**
     1. GenerateTocSeed with new V\_CODE1 string
     2. (key.dat) Add volume serial number (volume of %WINDOWS% path)
@@ -42,7 +56,7 @@ These are the outlined steps required in creating a key file, however a Code Exa
 * **For key.dat only:** Volume serial number *(of `%WINDOWS%` path)*
 
 
-## Code Example
+## Code example
 
 ### GenerateKeyFile
 
@@ -51,6 +65,7 @@ enum KeyFileType {
     Direct,      // "direct.dat"
     Key,         // "key.dat"  (requires volume serial number)
     Cs2DebugKey, // "cs2_debug_key.dat"
+    CommonKey,   // "key_com.dat"
 }
 static class Cs2KeyFile {
     // Generate the data of a key file, that can then be saved to a game's installdir
@@ -65,6 +80,9 @@ static class Cs2KeyFile {
         // Difference for "cs2_debug_key.dat":  append "@@--cs2-debug-key--@@"
         if (keyType == KeyFileType.Cs2DebugKey)
             vcode1 += "@@--cs2-debug-key--@@";
+        // Difference for "key_com.dat":  append "@@--cs2-common-key--@@"
+        if (keyType == KeyFileType.CommonKey)
+            vcode1 += "@@--cs2-common-key--@@";
 
         // Use a CRC-32-style checksum (same as in KIF Archives) of vcode for Mersenne Twister seed
         uint vcode1Seed = Util.GenerateTocSeed(vcode1);
