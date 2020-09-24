@@ -1,10 +1,10 @@
 # Shift JIS (Codepage 932)
 
-⚠️ **WORK IN PROGRESS** ⚠️
+> *🚧 This page is a work in progress*
 
-CatSystem2, *like many Japanese visual novel engines*, uses the standard Japanese ANSI codepage of **Shift JIS** on Windows. This is the cause of many headaches with fan-translations, as users will have to *emulate the Japanese Locale* when running these games. Although CatSystem2 is able to be run from other System Locale's on the surface, many internals are still dependent on the Shift JIS text encoding.
+CatSystem1 and CatSystem2, *like many Japanese visual novel engines*, use the standard Japanese ANSI codepage of **Shift JIS** on Windows. This is the cause of many headaches with fan-translations, as users may have to *emulate the Japanese Locale* when running these games. Although CatSystem2 is able to be run using System Locales on the surface, many internals are still dependent on the Shift JIS text encoding.
 
-### Terms
+### Terminology
 
 * **Code page**, **encoding** - Represents how characters are stored in or read from data
 * **ANSI** - The default system code page on Windows
@@ -13,7 +13,7 @@ CatSystem2, *like many Japanese visual novel engines*, uses the standard Japanes
 * **CJK** - <u>C</u>hinese, <u>J</u>apanese, and <u>K</u>orean characters
 * **Fullwidth**, **halfwidth** - Set of alternative characters in CJK fonts to match the width of other fixed characters
 
-## Important
+## Important notes
 
 * Shift JIS characters (code points) are always 1 or 2 bytes in length.
 * ASCII Backslashes `\` (`0x5C`) are displayed as a (half-width) Yen sign `¥` in Japanese fonts.
@@ -22,15 +22,18 @@ CatSystem2, *like many Japanese visual novel engines*, uses the standard Japanes
 * ASCII (single-byte) code points can be present as the second byte in multi-byte code points.
 * The byte `0x00` can always safely be assumed as a null terminator.
 * Full-width spaces `　` (`0x3000`) are commonly found when one may expect a regular space ` `. These are used in CatSystem2 scripts (even English translations) to avoid whitespace-triggered actions and syntaxes. &nbsp; *(i.e. character names in scripts, choice text)*
+* Shift JIS has **absolutely no support** for accents and diacritical marks on characters. This is the bane of many localization teams for more-complex alphabets (like Italian, where specifying an accent can make a critical difference). Some teams may go the extra step, and create a custom font that *visually replaces* unused Japanese characters with the desired characters.
 
-## Points of Failure
+## Points of failure
 
 * When converting to-and-from Shift JIS, you should always replace Backslashes `\` with (half-width) Yen signs `¥` and vice-versa. This is usually done by the converter, but it is a point of failure to be aware of.
 * Shift JIS encoded text is often found mangled in file formats, especially music metadata, and older ZIP archives. In these cases, the resulting text is often contains invalid Shift JIS characters. It is *sometimes* possible to reverse this by looking directly at the byte values.
 * Make sure your text editor is reading and writing your filed in the correct encoding. Your editor will probably no recognize the encoding unless explicitly told to. Changes saved in this state will mangle the text and make reversing the mistake a difficult process. This is easy to miss when editing XML and script files that have no visible CJK characters in view.
 
 
-## References
+## See also
+
+### External links
 
 #### Wikipedia
 
@@ -55,7 +58,7 @@ CatSystem2, *like many Japanese visual novel engines*, uses the standard Japanes
 * [Understanding Character Sets \> Non-Unicode Character Sets](https://docs.oracle.com/cd/E41633_01/pt853pbh1/eng/pt/tgbl/concept_UnderstandingCharacterSets-0769d6.html#Non-UnicodeCharacterSets-0769d0)
 * [Unicode.org \> Shift JIS table (Direct download)](ftp://ftp.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/JIS/SHIFTJIS.TXT)
 
-## Helpful Snippets
+### Helpful snippets
 
 Some helpful snippets taken from other sources and articles
 
