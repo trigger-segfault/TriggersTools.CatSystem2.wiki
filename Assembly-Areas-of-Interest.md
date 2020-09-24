@@ -1,5 +1,7 @@
 # Areas of Interest in CatSystem2 assembly
 
+> *🚧 This page is a work in progress*
+
 This page focuses on [[CatSystem2 Reverse Engineering| Reverse Engineering]] in order to further knowledge of the visual novel engine.
 
 ## fw\_hash
