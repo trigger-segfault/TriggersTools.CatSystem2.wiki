@@ -1,6 +1,6 @@
 Format specification discovered thanks to [marcussacana/CatSceneEditor](https://github.com/marcussacana/CatSceneEditor).
 
-Page is currently being written. WIP
+> *🚧 This page is a work in progress*
 
 # File Structure
 
