@@ -4,6 +4,8 @@ Speculation on this format, is in part, based on the PS Vita CatSystem2 formats:
 
 These have not fully been looked into yet, but it likely follows a similar format to [Kiss Color Files]( http://otakuworld.com/kiss/kisshelp/DIRECTKISSKISS_General_Specification.htm), these also share the extension of `.cnf` which is another yet-to-be documented format. Due to their presence in Nekopara Vol.3, its likely that these revolve around cel-shaded animated characters.
 
+> *🚧 This page is a work in progress*
+
 Assumptions on the file format are 
 
 # File Structure
