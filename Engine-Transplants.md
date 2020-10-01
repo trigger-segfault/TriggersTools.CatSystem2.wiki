@@ -82,3 +82,29 @@ The single revision version change between engines 2.6.1.67 => 2.6.1.68 and diff
 
 
 ***
+### Case 3: Grisaia no Kajitsu UTF8 transplant
+
+**Method:** Replace the engine of Grisaia no Kajitsu with a version of CatSystem2 supporting [[CSTL Localization|CSTL Scene Languages]] and UTF-8 features. (2nd attempt)
+
+#### Materials:
+1. Grisaia no Kajitsu (EN, 18+) - denpasoft
+2. Happiness 2! Sakura Celebration (JP, *18+?*) - unknown source
+3. Nekopara Vol.3 (EN, 18+) - denpasoft(?)
+4. [[MakeInt.exe|Tool: MakeInt.exe]] - cs2 toolset v4.01
+5. exkifint *(any int extractor)*
+6. Resource Hacker
+7. jpcmd (+LocaleEmulator) enable Japanese command prompt for compiling FES files with fes.exe (also for mc.exe, although it was not required)
+8. cs2\_tool **/** cs2\_decompile - personal tools for extracting/decompiling scripts and int archives. Script decompilation is necessary for FES, but only requires Zlib to read the file and extract the full raw text.
+9. catsys Python3 personal library, used for CSTL file generation, and scanning of the initial EN message sets.
+
+
+#### Procedure:
+
+**[[See the full page detailing the entire procedure| Case 3: Grisaia no Kajitsu UTF8 transplant]]**
+
+**Status:** SUCCESS - procedure requires modification of game files that may not be predictable with automation or guides alone. Developer/programmer/expert on Cs2 may be required on a team to add the initial UTF-8 support. *(FES scripts are terrifying beasts)*
+
+**Writeup:** TODO
+
+
+***
