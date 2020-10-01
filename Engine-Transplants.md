@@ -34,7 +34,7 @@ This also has the benefit of being less of a legal 'gray area' for copyright, as
 
 **Status:** FAILURE - eventual followup with alternative engine
 
-**Writeup:** Character sprite drawing throws errors, and never succeeds. Possibly related to use of E-Mote! in Nekopara Vol.3, which seems to cause awkward behavior with classic character sprite drawing.
+**Writeup:** Character sprite drawing throws errors, and never succeeds. Possibly related to use of [[E-Mote!|E-mote]] in Nekopara Vol.3, which seems to cause awkward behavior with classic character sprite drawing.
 
 ***
 ### Case 2: Happiness! Emotion => Djibril 4 Trial
