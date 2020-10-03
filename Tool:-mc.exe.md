@@ -5,6 +5,8 @@ The command line tool **mc** is used to compile [[CST Scene]] (`.cst`) scripts. 
 
 ## Usage
 
+**Requires Japanese Locale and Shift JIS text files**
+
 ```cmd
 usage: mc [filename]
 
@@ -46,6 +48,5 @@ mc *
 
 - [ ] List full usage
 - [ ] List wildcard support
-- [ ] List locale requirements
 - [ ] List different directory support
 - [ ] `\` path slashes required?
