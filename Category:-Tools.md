@@ -65,8 +65,13 @@ Official tools for the CatSystem2 engine, made available in many of the publicly
 
 > *🚧 (external links until section table is finished)*
 
+GARbro (see below) is *by far* the most user friendly tool for [[KIF Archive]] (`.int`) extraction, and `.hg3`+`.hg2` image extraction / preview.
+
+It's a GUI tool for exploring game asset archives in a similar manor to WinRAR. `.hg3`+`.hg2` images (and all frames) along with plaintext, movies, and audio files can be previewed from within archives, without having to extract them. GARbro also supports [[CsPack Archive|Format: CsPack Archive]] (`.dat`) extraction, and again, `.hg2` images, which existed back during that archive format as well.
+
 * [asmodean: exkifint and hgx2bmp](http://asmodean.reverse.net/pages/exkifint.html)
 * [Dodder's Closet: Kamikaze tools](http://www.doddlercon.com/main/?p=120)
+* [Dodder's Closet: Hacking the Grisaia](http://www.doddlercon.com/main/?p=171)
 * [morkt: GARbro archive browser](https://github.com/morkt/GARbro)
 * [marcussacana: CatSceneEditor and Debug enabler](https://github.com/marcussacana/CatSceneEditor)
 * [trigger-segfault: Grisaia Sprite Viewer](https://github.com/trigger-segfault/GrisaiaSpriteViewer)
