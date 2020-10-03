@@ -55,7 +55,8 @@ This is a list of all games that have been involved in testing of the CatSystem2
 * **[regomne/chinesize > CatSystem2](https://github.com/regomne/chinesize/tree/master/CatSystem2)**
 * **[trigger-segfault/GrisaiaExtractor](https://github.com/trigger-segfault/GrisaiaExtractor)**
 * **[trigger-segfault/GrisaiaSpriteViewer](https://github.com/trigger-segfault/GrisaiaSpriteViewer)**
-* **[Doddler's Kamikaze Tools](http://www.doddlercon.com/main/?p=120)** - Localization tools
+* **[Dodder's Kamikaze tools](http://www.doddlercon.com/main/?p=120)** - Localization tools
+* **[Dodder's Hacking the Grisaia](http://www.doddlercon.com/main/?p=171)** - Localization tools
 * **[asmodean's exkifint & hgx2bmp](http://asmodean.reverse.net/pages/exkifint.html)**
 
 ### Japanese links ![🇯🇵](https://i.imgur.com/A5zE07w.png)
