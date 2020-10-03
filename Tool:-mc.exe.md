@@ -46,7 +46,7 @@ mc *
 * [CatSystem2 Manual: Scene script](http://cs2.suki.jp/manual/scene/index.html)
 * [CatSystem2 Toolset: Download](http://cs2.suki.jp/download)
 * [marcussacana: CatSceneEditor](https://github.com/marcussacana/CatSceneEditor)
-* [Doddler's Closet: Kamikaze Tools](http://www.doddlercon.com/main/?p=120)
+* [Dodder's Closet: Hacking the Grisaia](http://www.doddlercon.com/main/?p=171)
 
 ***
 ## Todo:
