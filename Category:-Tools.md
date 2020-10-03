@@ -11,21 +11,33 @@ Standard programs included with CatSystem games.
 
 |Program|Description|
 |:------|:----------|
-|cs.exe|CatSystem(1) Game engine binary|
+|cs.exe|CatSystem 1 Game engine binary|
 |||
-|cs2.exe|CatSystem2 Game engine binary. Often renamed and given icon of game, sometimes changed to `.bin` extension|
+|cs2.exe|CatSystem 2 Game engine binary. Often renamed and given icon of game, sometimes changed to `.bin` extension|
 |cs2conf.exe<br>*cs2conf.dll*<br>*cs2confx.dll*|Game engine settings. Always an `.exe` underneath, even though all newer games use `.dll` extension. "cs2confx" name seen in much newer engine versions|
-|BootMenu.exe|Optional launch window. (Un)Install, Launch, Config. Often renamed and given icon of game. Not always same location as "cs2.exe"|
-|Install.exe<br>Uninst.exe|(Un)Installer programs. Validates registration key, performs decryption for `.int.FWP` files, and generates "key.dat"|
-|emotedriver.dll|Cel-shaded character graphics "E-Mote" library. Excluded by games not "E-Mote", "cs2.exe" will not support its' functions. Games using "E-Mote" seem not to support standing character graphics, i.e. `cg Tchar,1,5,3`|
+|BootMenu.exe|Optional launch window. (Un)Install, Launch, Config. Often renamed and given icon of game. Not always same location as "cs2.exe", Requires "boot.dfn"|
+|Install.exe<br>Uninst.exe|(Un)Installer programs. Validates registration key, performs decryption for `.int.FWP` files, and generates "key.dat". Requires "install.dfn" and "uninst.dfn"|
+|emotedriver.dll|Cel-shaded character graphics [[E-Mote!\|E-mote]] library. If excluded by games not using "E-Mote", "cs2.exe" will not support its' functions. Games using "E-Mote" seem not to support standing character graphics, i.e. `cg Tchar,1,5,3`|
+|iconv.dll|Unknown library seen with CatSystem 2 games only around 2008|
 
 ### Unrelated programs
 
-Miscellaneous programs occasionally included with CatSystem2 games. Usually created by VN developers.
+Miscellaneous programs occasionally included with CatSystem2 games. Usually created by VN developers or official translation teams.
 
 |Program|Description|
 |:------|:----------|
-|*Generic Launcher.exe*|Grisaia (English localization) wrapper. Changes font settings in `setup.xml` after being generated on first launch (due to bug not respecting "startup.xml" font). Hardcodes "cs2.exe" name to run|
+|*Generic Launcher.exe*|Grisaia (English localization) wrapper. Changes font settings in `setup.xml` after being generated on first launch (due to bug not respecting "startup.xml" font). Hardcodes name of "cs2.exe" exe to run, and name of font to use in "setup.xml".|
+
+
+### Known DRM
+
+|DRM    |Description|
+|:------|:----------|
+|SdWrap |A wrapper executable that holds "cs2.exe" at an offset past the end of the main exe's sections. Seen in Happiness! Emotion, distributed by FanzaGames. "cs2.exe" will not function normally if removed from SdWrap, however the encryption resources will be accessible|
+|Steam  |Built into the "cs2.exe" binary, game shows a message box stating Steam is required.|Not all Steam Cs2 games contain Steam DRM|
+
+**Trivia:** Whether a Steam CatSystem 2 game or not, all newer versions of Cs2 contain a "Steam Broadcast" feature in the Debug dropdown menu. First seen in Nekopara Vol.3 
+
 
 ***
 
