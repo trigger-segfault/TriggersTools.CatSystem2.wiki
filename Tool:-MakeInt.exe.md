@@ -8,11 +8,19 @@ The command line tool **makeint** is used to create [[KIF Archive]] (`.int`) arc
 ## Usage
 
 ```cmd
-usage: makeint [out file] [file] [file] ...
+CatSystem 2 Integration File creation tool
+usage: makeint <outfile> <file> [file] ...
 
 arguments:
-  out file  output file name (with extension)
-  file      file name or folder to pack
+  outfile   output file name (with extension)
+  file      file name(s) or folder(s) to pack or 'packlist file'
+
+special:
+  files with ".packlist" extension are read as a newline-separated list of file names
+  (wildcard is not supported for the listed file names)
+
+  "*.packlist" files are read as a newline-separated list of file names
+  (wildcard is not supported for the listed file names)
 ```
 
 ### Notes
@@ -24,8 +32,24 @@ arguments:
 ### Examples
 
 #### Create "config.int" with ".xml" files, "nametable.csv", and "cglist.dat"
-```
+```cmd
 makeint ..\master\config.int "..\system\config\*.xml" "..\system\config\nametable.csv" "..\tool\MakeCGList\cglist.dat"
+```
+
+#### Create "config.int" with "config.packlist" file
+```cmd
+makeint ..\master\config.int config.packlist
+```
+*config.packlist*
+```cpp
+// Comments are supported,
+// but empty lines will end reading of the ".packlist" file
+..\system\config\adv.xml
+..\system\config\hist.xml
+..\system\config\meswnd01.xml
+..\system\config\vram.xml
+..\system\config\nametable.csv
+..\tool\MakeCGList\cglist.dat
 ```
 
 ## See also
@@ -41,8 +65,5 @@ makeint ..\master\config.int "..\system\config\*.xml" "..\system\config\nametabl
 ***
 ## Todo:
 
-- [ ] List full usage
-- [ ] List wildcard support
 - [ ] List locale requirements
 - [ ] `\` path slashes required?
-- [ ] `.int` out file extension required?
