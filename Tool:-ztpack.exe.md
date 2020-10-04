@@ -3,19 +3,20 @@
 The command line tool **ztpack** is used to create and extract [[ZT Package]] (`.zt`) archive files. It is available in many of the publicly released CatSystem2 toolsets.
 
 
-> *🚧 This page is a work in progress*
-
 ## Usage
 
 ```cmd
-usage: ztpack [out file] [file] [file] ...
+CatSystem 2 Z-compressed Package File creation tool
+pack:   ztpack <outfile> <file> [file] ...
+unpack: ztpack /d <ztfile> <outdir>
 
 arguments:
-  out file  output file name (with extension)
-  file      file name or folder to pack
+  outfile   output file name (with extension)
+  file      file name(s) or folder(s) to pack
 
-options:
-  TODO      unpack mode
+  /d        unpack mode
+  ztfile    input zt file to unpack
+  outdir    output directory to unpack files to
 ```
 
 ### Notes
@@ -30,10 +31,11 @@ options:
 ztpack sys_sac.zt "..\sound\sac\*.wav"
 ```
 
-<!--
+#### Unpackage "sys\_sac.zt" into "sac" folder
 ```cmd
-ztpack OPT? sys_sac.zt "export\sys"
-```-->
+ztpack sys_sac.zt "..\sound\sac"
+```
+
 
 ## See also
 
@@ -49,8 +51,5 @@ ztpack OPT? sys_sac.zt "export\sys"
 ***
 ## Todo:
 
-- [ ] List full usage (unpack usage)
-- [ ] List wildcard support
 - [ ] List locale requirements
 - [ ] `\` path slashes required?
-- [ ] `.zt` out file extension required?
