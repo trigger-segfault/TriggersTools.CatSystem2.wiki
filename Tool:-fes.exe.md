@@ -12,7 +12,7 @@ CatSystem 2 Front End Script (screen script) compiler
 usage: fes [file] [file] ...
 
 arguments:
-  file      file name to convert (requires ".txt" extension)
+  file      file name(s) to convert (requires ".txt" extension)
 ```
 
 ### Notes
