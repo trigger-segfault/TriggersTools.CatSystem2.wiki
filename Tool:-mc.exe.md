@@ -35,10 +35,19 @@ debug arguments:
 ```cmd
 mc op
 ```
+*or*
+```cmd
+mc op.txt
+```
+
 
 #### Convert files with ".txt" extension
 ```cmd
 mc *
+```
+*or*
+```cmd
+mc *.txt
 ```
 
 ## See Also
@@ -57,7 +66,5 @@ mc *
 ***
 ## Todo:
 
-- [ ] List full usage
-- [ ] List wildcard support
 - [ ] List different directory support
 - [ ] `\` path slashes required?
