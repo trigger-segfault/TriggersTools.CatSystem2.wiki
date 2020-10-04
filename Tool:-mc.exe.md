@@ -8,7 +8,7 @@ The command line tool **mc** is used to compile [[CST Scene]] (`.cst`) scripts. 
 **Requires Japanese Locale and Shift JIS text files when non-ASCII characters are present**
 
 ```cmd
-CatSystem 2 Message Compiler
+CatSystem 2 Message compiler
 usage: mc [/u] [[/x] [/l] [/d]] [file] [file] ...
 
 arguments:
