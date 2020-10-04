@@ -6,7 +6,7 @@ The command line tool **ac** is used to compile [[ANM Animation]] (`.anm`) scrip
 ## Usage
 
 ```cmd
-Animation Script Compiler
+CatSystem 2 Animation Script compiler
 usage: ac [file] [file] ...
 
 arguments:
