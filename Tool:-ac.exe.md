@@ -6,10 +6,11 @@ The command line tool **ac** is used to compile [[ANM Animation]] (`.anm`) scrip
 ## Usage
 
 ```cmd
-usage: ac [filename]
+Animation Script Compiler
+usage: ac [file] [file] ...
 
 arguments:
-  filename  file name to convert (requires ".txt" extension)
+  file      file name(s) to convert (including extension)
 ```
 
 ### Notes
@@ -22,6 +23,12 @@ arguments:
 ```cmd
 ac anm_01.txt
 ```
+
+#### Convert files with ".txt" extension
+```cmd
+ac *.txt
+```
+
 
 ## See Also
 
@@ -36,9 +43,6 @@ ac anm_01.txt
 ***
 ## Todo:
 
-- [ ] List full usage
-- [ ] List wildcard support
 - [ ] List locale requirements
 - [ ] List different directory support
 - [ ] `\` path slashes required?
-- [ ] `.txt` script extensions required?
