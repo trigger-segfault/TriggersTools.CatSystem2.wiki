@@ -10,7 +10,7 @@ CatSystem 2 Animation Script compiler
 usage: ac [file] [file] ...
 
 arguments:
-  file      file name(s) to convert (including extension)
+  file      file name(s) to convert (with extension)
 ```
 
 ### Notes
