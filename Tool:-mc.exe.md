@@ -9,10 +9,16 @@ The command line tool **mc** is used to compile [[CST Scene]] (`.cst`) scripts. 
 
 ```cmd
 CatSystem 2 Message Compiler
-usage: mc [filename]
+usage: mc [/u] [[/x] [/l] [/d]] [file] [file] ...
 
 arguments:
-  filename  file name to convert (forces ".txt" extension)
+  file      file name(s) to convert (forces ".txt" extension)
+  /u        update only (don't rewrite unchanged scene files)
+
+debug arguments:
+  /x        no compression
+  /l        add source filename, other unknown changes
+  /d        unused?
 ```
 
 ### Notes
