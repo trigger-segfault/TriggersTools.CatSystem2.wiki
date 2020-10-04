@@ -6,21 +6,29 @@ The command line tool **makecglist** is used to compile CG List Tables (`.dat`) 
 ## Usage
 
 ```cmd
-usage: makecglist [filename]
+CatSystem 2 CG Registration List data creator
+usage: MakeCGList <listfile> [outfile]
 
 arguments:
-  filename  file name to convert (with extension)
+  listfile  list file name to convert (with extension)
+  outfile   output file name (with extension)
+            (uses listfile with ".dat" if excluded)
 ```
 
 ### Notes
 
-* makecglist outputs files using the input file name and `.dat` extension.
+* makecglist outputs files using the input file name and `.dat` extension if outfile is excluded.
 
 ### Examples
 
-#### Convert "cglist.txt" file
+#### Convert "cglist.txt" file to "cglist.dat"
 ```cmd
-makecglist cglist.txt
+MakeCGList cglist.txt
+```
+
+#### Convert "list.txt" file to "cglist.dat"
+```cmd
+MakeCGList list.txt cglist.dat 
 ```
 
 ## See Also
@@ -35,9 +43,6 @@ makecglist cglist.txt
 ***
 ## Todo:
 
-- [ ] List full usage
-- [ ] List wildcard support
 - [ ] List locale requirements
 - [ ] List different directory support
 - [ ] `\` path slashes required?
-- [ ] `.txt` file extensions required?
