@@ -8,18 +8,19 @@ The command line tool **fes** is used to compile [[FES Screen]] (`.fes`) scripts
 **Requires Japanese Locale and Shift JIS text files when non-ASCII characters are present**
 
 ```cmd
-CatSystem 2 Front End Script compiler
-usage: fes [filename]
+CatSystem 2 Front End Script (screen script) compiler
+usage: fes [file] [file] ...
 
 arguments:
-  filename  file name to convert (requires extension)
+  file      file name to convert (requires ".txt" extension)
 ```
 
 ### Notes
 
 * fes outputs files using the input file name and `.fes` extension.
-* fes supports C/C++-like include statements, with unquoted filenames. Examples of this can be seen in the CatSystem 2 toolset, where `.h` files are included for common object definitions.
-* The fes script language is *by far* the most complex language in CatSystem 2, it controls much of the game's core functionality and behavior.
+* fes will only compile `.txt` files. So extensions are required for single filenames, but optional for wildcards.
+* fes allows including other files using an `#INCLUDE` block, with unquoted filenames (including extension), with unquoted filenames. Examples of this can be seen in the CatSystem 2 toolset, where `.h` files are included for common object definitions.
+* The fes script language is *by far* the most complex language in CatSystem 2, it controls much of the game's core functionality, behavior, and configuration.
 * Newer versions of the fes script language support string literals with Shift JIS **and** UTF-8 encodings within the same file! The current publicly available fes.exe does not support UTF-8, and as such recompiling these scripts may be tricky.
 
 ### Examples
@@ -30,6 +31,10 @@ fes title.txt
 ```
 
 #### Convert files with ".txt" extension
+```cmd
+fes *
+```
+*or*
 ```cmd
 fes *.txt
 ```
@@ -48,8 +53,5 @@ fes *.txt
 ***
 ## Todo:
 
-- [ ] List full usage
-- [ ] List wildcard support
 - [ ] List different directory support
 - [ ] `\` path slashes required?
-- [ ] `.txt` script extensions required?
