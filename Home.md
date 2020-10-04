@@ -1,7 +1,5 @@
 # CatSystem 1 + 2 Documentation Wiki
 
-<!-- ![Cs2Icon](https://i.imgur.com/GGlRNQr.png) -->
-
 <p align="center"><img alt="CatSystem2 Demo Title" src="https://i.imgur.com/MrFFLZK.png"></p>
 
 **TriggersTools.CatSystem2** is a library designed to make working with CatSystem 2 file formats quick and easy. This wiki, however, is aimed at information on the CatSystem 1 + 2 engines in general like: File Specifications, undocumented functionality, localization, patching, and so on.
@@ -12,8 +10,6 @@ It's first and last VN releases appeared in 1999 through 2002. It was developed 
 <img align="left" src="https://i.imgur.com/GGlRNQr.png" alt="CatSystem 2 icon, featuring Manju and the text CS2"/> **CatSystem 2**, (abbreviated **Cs2**), is a Japanese visual novel game engine for Windows (and other systems: PSVita, Android, Switch).<br>
 Its first VN release appeared in 2004. It is developed by **Windmill** (ARES inc.), who presumably had fully absorbed **Cat Works Team** by this time.</sup><br>
 CatSystem 2's mascot character is **Manju**: ![Manju :3](https://i.imgur.com/X6YJhQR.png) who appears on the Cs2 program icon.
-
-<!--Previously the engine **CatSystem 1**, (abbreviated **Cs**, and without the 1) appeared in the late 90's, and was primarily written by the Cat Works Team. In the team's final VN releases, Cat Works Team collaborated with Windmill, which is when the shift to the new **CatSystem 2** engine was observed.-->
 
 ***
 
