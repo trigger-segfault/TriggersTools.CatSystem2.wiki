@@ -40,7 +40,6 @@ mc op
 mc op.txt
 ```
 
-
 #### Convert files with ".txt" extension
 ```cmd
 mc *
