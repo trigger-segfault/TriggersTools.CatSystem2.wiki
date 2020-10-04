@@ -52,7 +52,6 @@ This is a list of all games that have been involved in testing of the CatSystem 
 ## Helpful resources
 
 * **[Windmill Wikipedia](https://en.wikipedia.org/wiki/Windmill_(company))**
-* **[Hacking the Grisaia](http://www.doddlercon.com/main/?p=171)** - Localization
 
 ### Useful projects
 
