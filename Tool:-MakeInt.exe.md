@@ -3,8 +3,6 @@
 The command line tool **makeint** is used to create [[KIF Archive]] (`.int`) archive files. It is available in many of the publicly released CatSystem2 toolsets.
 
 
-> *🚧 This page is a work in progress*
-
 ## Usage
 
 ```cmd
