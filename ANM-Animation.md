@@ -57,7 +57,7 @@ The commands `max`, `blend`, `disp` and `pos` have not been tested, but can be g
 |blend [value]|`12`|Set blend value|
 |disp [value]|`13`|Set display value|
 |pos [x] [y]|`14`|Set position of image|
-|wait [min] [max]|`15`|Stay on image for range of ticks|
+|wait [min] (max)|`15`|Stay on image for range of ticks|
 |add [var] [value]|`16`|Add variable += value|
 |sub [var] [value]|`17`|Subtract variable -= value|
 
