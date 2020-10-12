@@ -14,21 +14,21 @@ Each key file is 64 bytes long, and generated with slightly different methods. A
 |`key.dat`|Launch game from CD install<br/>*when not direct launch*|Add serial number to `TocSeed`<br/>*(for volume of `%WINDOWS%` path)*
 |`cs2_debug_key.dat`|Enable debug mode features<br/>*(always checked)*|Append `"@@--cs2-debug-key--@@"`<br/>to `V_CODE`|
 |`key_com.dat` **(old)**|Common key used before `direct.dat` key|Append `"@@--cs2-common-key--@@"`<br/>to `V_CODE`|
-|`cs2_gk.dat` **(old)** |Global key with exe hashes to prevent tampering|Unknown (see notes below)
+|`cs2_gk.dat` **(old)** |Global key with exe hashes to prevent tampering|Encrypted MD5 hashes for variable number of exes (see below)|
 
 Unlike `key.dat` with its required volume serial number, both `direct.dat` and `cs2_debug_key.dat` are a constant for each game (`V_CODE`).
 
 ### Notes on cs2\_gk.dat
 
-Support for this key has never been encountered in assembly. However the file has appeared in a select number of trial games, like Djibril 4. This does not follow the typical 64-byte format of other keys.
+Games requiring this key has never been encountered in assembly. However the file has appeared in a select number of trial games, like Djibril 4. This does not follow the typical 64-byte format of other keys. It contains encrypted MD5 hashes for a variable number of files that are considered "protected", in this case, we see the game binary (cs2.exe) and installer (install.exe).
 
 |Data Type|Value     |Description|
 |--------:|:---------|:----------|
 |`char[32]`|Cs2File  |Filename of cs2.exe for this game|
-|`byte[16]`|Cs2Hash  |Unknown 16-byte hash of Cs2File file. May be SHA1, but extra layers would be applied|
+|`byte[16]`|Cs2Hash  |Encrypted MD5 hash of Cs2File (Blowfish encryption using V_CODE seed as key)|
 |`char[32]`|InstallFile|Filename of install.exe for this game|
-|`byte[16]`|InstallHash  |Unknown 16-byte hash of InstallFile file. May be SHA1, but extra layers would be applied|
-
+|`byte[16]`|InstallHash  |Encrypted MD5 hash of InstallFile (Blowfish encryption using V_CODE seed as key)|
+| |...|...|
 
 ## Generation
 
@@ -49,14 +49,31 @@ These are the outlined steps required in creating a key file, however a Code Exa
     1. Blowfish.SetKey with new 64-byte key (first 16 MT values)
     2. Blowfish.Encrypt with 64-byte file data (next 16 MT values)
 
-### Technical Requirements
+### Generation (cs2\_gk.dat)
+
+> *🚧 This section is a work in progress*
+
+1. **Create string using V\_CODE1:**
+    1. Set string to V\_CODE1 value
+2. **Generate Blowfish Key:**
+    1. GenerateTocSeed with new V\_CODE1 string
+3. **Generate Blowfish Key and File Hash:**
+    1. Blowfish.SetKey with new Seed (treat as 4-byte array)
+    2. Create MD5 hash from target file (16 bytes)
+    3. Blowfish.Encrypt MD5 hash value
+4. **Write Global Key Entry:**
+    1. Write target file name (32 bytes)
+    2. Write encrypted MD5 hash (16 bytes)
+    3. (repeat step 3 for each target file, append each to key data)
+
+### Technical requirements
 
 * Blowfish Cipher
-* Mersenne Twister
+* Mersenne Twister *(except cs2\_gk.dat)*
 * CRC-32, BZIP2 variation *(see GenerateTocSeed)*
 * Game `V_CODE` string
 * **For key.dat only:** Volume serial number *(of `%WINDOWS%` path)*
-
+* **For cs2\_gk.dat only:** MD5 hash algorithm
 
 ## Code example
 
