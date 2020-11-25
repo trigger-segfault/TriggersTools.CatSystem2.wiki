@@ -4,7 +4,7 @@
 
 **TriggersTools.CatSystem2** is a library designed to make working with CatSystem 2 file formats quick and easy. This wiki, however, is aimed at information on the CatSystem 1 + 2 engines in general like: File Specifications, undocumented functionality, localization, patching, and so on.
 
-<img align="left" src="https://i.imgur.com/JNtMQIy.png" alt="CatSystem 1 icon, featuring a cat and the text CatSystem"/> **CatSystem 1**, (abbreviated **Cs** with no '1'), is Japanese visual novel engine for Windows.<br>
+<img align="left" src="https://i.imgur.com/JNtMQIy.png" alt="CatSystem 1 icon, featuring a cat and the text CatSystem"/> **CatSystem 1**, (abbreviated **Cs** with no '1'), is a Japanese visual novel engine for Windows.<br>
 It's first and last VN releases appeared in 1999 through 2002. It was developed by **Usagi Club**, who later formed into **Cat Works Team**. The engine is used for other semi-VN gameplay types, like common drop down puzzle games. The final releases on this engine were a joint effort with **Windmill**.
 
 <img align="left" src="https://i.imgur.com/GGlRNQr.png" alt="CatSystem 2 icon, featuring Manju and the text CS2"/> **CatSystem 2**, (abbreviated **Cs2**), is a Japanese visual novel game engine for Windows (and other systems: PSVita, Android, Switch).<br>
