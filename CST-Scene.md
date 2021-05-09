@@ -74,8 +74,11 @@ Line type names are accurate to internal usage, as they're always printed to the
 |Message|`0x20`|Display a message|
 |Name|`0x21`|Set speaker of the message|
 |Command|`0x30`|Perform any other command|
+|ScriptName|`0xF0`|Sets the name of the source script file|
+|LineNumber|`0xF1`|Marks the current line number in the source script file (as a string)|
 
 **Some things to note:**
+* ScriptName and LineNumber line types are **debug information only**. These are inserted by `mc.exe' when compiling with the `/l` (`-l`) flag. These can safely be skipped, however they do allow for some extended information when decompiling.
 * Input line types are the only one to use the flag `0x02` in their value, though it's also true that they have `0x0_` for their most significant digit.
 * All message-related line types have `0x2_` for their most significant digit. 
 
