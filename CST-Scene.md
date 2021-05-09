@@ -55,19 +55,31 @@ The string table for script lines. Each line has a type that determines what it 
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|`uint16`|Type|Action performed by the line|
+|`byte`|0x01|Byte before Type, hardcoded as `0x01`|
+|`byte`|Type|Action performed by the line|
 |*string*|Content|Content of the line|
+
+The `0x01` prefix byte could be some sort of count (like number of strings), or a reserved format planned for use in the future. Whatever the case, the engine only knows how to read and write `0x01`.
 
 ## LineTypes
 
-*(There may be more unknown values that are not listed here)*
+<!--*(There may be more unknown values that are not listed here)*-->
+
+Line type names are accurate to internal usage, as they're always printed to the debug log in-game.
 
 |Name|Value|Description|
 |--:|:--|:--|
-|Input|`0x0201`|Wait for input after message|
-|Page|`0x0301`|Novel page break and wait for input after message|
-|Message|`0x2001`|Display a message|
-|Name|`0x2101`|Set speaker of the message|
-|Command|`0x3001`|Perform any other command|
+|Input|`0x02`|Wait for input after message|
+|Page|`0x03`|Novel page break and wait for input after message|
+|Message|`0x20`|Display a message|
+|Name|`0x21`|Set speaker of the message|
+|Command|`0x30`|Perform any other command|
+
+**Some things to note:**
+* Input line types are the only one to use the flag `0x02` in their value, though it's also true that they have `0x0_` for their most significant digit.
+* All message-related line types have `0x2_` for their most significant digit. 
+
+<!--
 ||||
-|InputFlag|`0x0200`|Any type with this flag is treated as input|
+|InputFlag|`0x02`|Any type with this flag is treated as input *(theoretically)*|
+-->
