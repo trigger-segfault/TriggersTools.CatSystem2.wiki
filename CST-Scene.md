@@ -9,9 +9,11 @@ The structure and basic language syntax for Cat Scenes are slightly over 20 year
 |Data Type|Value|Description|
 |--:|:--|:--|
 |`char[8]`|"CatScene"|File Signature|
-|`uint32`|CompressedSize|Compressed size of ScriptData|
+|`uint32`|CompressedSize|Compressed size of ScriptData (uncompressed when `0`)|
 |`uint32`|DecompressedSize|Decompressed size of ScriptData|
 |*byte[CompressedSize]*|ScriptData|Zlib-compressed scene script contents|
+
+**Note:** When CompressedSize is `0`, ScriptData is stored in its full uncompressed format. Read *byte[DecompressedSize]* instead. This occurs when compiling in `mc.exe` with the `/x` (`-x`) flag.
 
 ## ScriptData Structure
 
