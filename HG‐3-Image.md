@@ -14,7 +14,7 @@ The first 12 bytes of this header uses the same structure as [[HG-2 Image|HG‐2
 
 ### About Version
 
-The Version field is likely formatted as hex digits, but represented as a decimal version number. Because [[HG-2 Image|HG‐2 Image]]'s make use of `0x10`, `0x20`, and `0x25`, its possible that `0x300` is used to avoid sort of conflicts. 
+The Version field is likely formatted as hex digits, but represented as a decimal version number. Because [[HG-2 Image|HG‐2 Image]]'s make use of `0x10`, `0x20`, and `0x25`, its possible that `0x300` is used to avoid any sort of conflicts. 
 
 |Hex     |Dec   |Includes|
 |:------:|:----:|:-------|
