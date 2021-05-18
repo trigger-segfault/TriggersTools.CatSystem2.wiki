@@ -1,6 +1,5 @@
 Some values unknown but still much more readable than other implementations
 
-<!--Some unknown values such as 8 bytes before `img####` tag compressed lengths, other tags have not been documented yet such as `img_jpa`, `img_wbp`-->
 
 # File Structure
 
@@ -141,6 +140,11 @@ Unlike the output of Tag `img####` + [[HG‐X ProcessImage]], there is no paddin
 |`uint32`|CompressedLength|Compressed length of AlphaData bytes|
 |`uint32`|DecompressedLength|Decompressed length of AlphaData bytes|
 |*byte[CompressedLength]*|AlphaData|Zlib compressed alpha bytes, one byte per pixel|
+
+
+## Tag "img\_jpa"
+
+Undocumented image format. It's possible this is a new form to declare a JPEG image with alpha mask.
 
 
 ## Tag "img\_wbp"
