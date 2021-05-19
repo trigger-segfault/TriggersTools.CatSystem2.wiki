@@ -61,7 +61,7 @@ Frame versions 0x20 and up include Version 0x10 data for **every** frame in the 
 |Data Type|Value|Description|
 |--------:|:----|:----------|
 |*[[Info 0x10\|HG‐2 Image#Version 0x10]]^*|*FrameInfo 1.0*|HG-2 version `0x10` frame info|
-|`uint32`|OffsetData|Offset from start of Version 0x20 to Image Data<br/>Can also be additional length of Frame structure<br/>Always >= `0x40`|
+|`uint32`|OffsetData|Offset from start of Version 0x20 to Image Data<br/>Can also be additional length of Frame structure<br/>Always >= `0x20`|
 |`uint32`|ID|Identifier for the frame used in game|
 |`uint32`|TotalWidth|Total width of the image with OffsetX applied|
 |`uint32`|TotalHeight|Total height of the image with OffsetY applied|
