@@ -1,5 +1,3 @@
-There is only one unknown value, determined to be a reserved field.
-
 Unlike other CatSystem2 file formats, the `.zt` package format does not have a proper file header.
 
 # ztpack.exe
@@ -41,8 +39,7 @@ This always immediately precedes the FileEntryHeader.
 |Data Type|Value|Description|
 |--:|:--|:--|
 |`uint32`|Attributes|0 = File, 1 = Directory (possibly `bool32`)|
-|`char[256]`|FileName|The file name of the entry|
-|`uint32`|Reserved|Unknown 4-byte value, seems to always be zero.
+|`char[260]`|FileName|The file name of the entry|
 |`uint32`|CompressedSize|Compressed size of file|
 |`uint32`|DecompressedSize|Decompressed size of file|
 |*byte[CompressedSize]*|FileData|Zlib-compressed file data|
