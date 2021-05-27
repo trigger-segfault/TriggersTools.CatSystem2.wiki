@@ -38,7 +38,7 @@ This always immediately precedes the FileEntryHeader.
 
 |Data Type|Value|Description|
 |--:|:--|:--|
-|`uint32`|Attributes|0 = File, 1 = Directory (possibly `bool32`)|
+|`uint32`|Attributes|`0` = File, `1` = Directory<br>(possibly `bool32`)|
 |`char[260]`|FileName|The file name of the entry|
 |`uint32`|CompressedSize|Compressed size of file|
 |`uint32`|DecompressedSize|Decompressed size of file|
