@@ -3,7 +3,7 @@
 The asset archive format used by the CatSystem (1) engine. CsPack archives have 2 versions, differentiated by their file signature. The newer "CsPack2" archives use the `.dat` extension, and earlier "CsPack1" archives use the extension to label their contents:
 
 * `.csp` for [[CSX binary|CSX Script]] scripts (`.csx`)
-* `.css` for [[CsMO Scene]] scripts (`.cst`)
+* `.css` for [[CsMO Scene|Format: CsMo Scene]] scripts (`.cst`)
 
 
 # File Structure
@@ -150,7 +150,7 @@ CatSystem1 WebArchived Pages:
 
 ## See also
 
-* [[CsMO Scene]]
+* [[Format: CsMo Scene]]
 * [[CSX Script]]
 * [[KIF Archive]]
 
