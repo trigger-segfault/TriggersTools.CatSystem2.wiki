@@ -17,7 +17,7 @@ arguments:
 
 debug arguments:
   /x        no compression
-  /l        add source filename, other unknown changes
+  /l        add source filename and line numbers
   /d        unused?
 ```
 
