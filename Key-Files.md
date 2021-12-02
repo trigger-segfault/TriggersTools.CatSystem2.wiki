@@ -20,7 +20,9 @@ Unlike `key.dat` with its required volume serial number, both `direct.dat` and `
 
 ### Notes on cs2\_gk.dat
 
-Games requiring this key has never been encountered in assembly. However the file has appeared in a select number of trial games, like Djibril 4. This does not follow the typical 64-byte format of other keys. It contains encrypted MD5 hashes for a variable number of files that are considered "protected", in this case, we see the game binary (cs2.exe) and installer (install.exe).
+Games requiring this key have never been encountered in assembly. However the file has appeared in a select number of trial games, like Djibril 4. This does not follow the typical 64-byte format of other keys. It contains encrypted MD5 hashes for a variable number of files that are considered "protected", in this case, we see the game binary (cs2.exe) and installer (install.exe).
+
+**Note:** Newer engine versions using 64-character filenames in KIF archives seem to used `char[64]` filenames here as well.
 
 |Data Type|Value     |Description|
 |--------:|:---------|:----------|
