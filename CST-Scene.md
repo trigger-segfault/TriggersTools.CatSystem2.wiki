@@ -88,3 +88,9 @@ Line type names are accurate to internal usage, as they're always printed to the
 ||||
 |InputFlag|`0x02`|Any type with this flag is treated as input *(theoretically)*|
 -->
+
+
+## See Also
+
+* [[CSTL Scene Languages]]
+* [[Tool: mc.exe]]
