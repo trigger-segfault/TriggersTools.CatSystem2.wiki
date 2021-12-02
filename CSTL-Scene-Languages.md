@@ -97,3 +97,7 @@ Defines a Name (speaker) and content of the message for a specific language.
 |*[[FFString\|CSTL Scene Languages#FF-Encoded-String]]*|Name|Message speaker, or empty string|
 |*[[FFString\|CSTL Scene Languages#FF-Encoded-String]]*|Content|Message content|
 
+
+## See Also
+
+* [[CST Scene]]
