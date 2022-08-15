@@ -68,7 +68,7 @@ A UTF-8 string with a prefixed [[FF Encoded Int|CSTL Scene Languages#FF-Encoded-
 |Data Type|Value|Description|
 |--:|:--|:--|
 |*[[FFInt\|CSTL Scene Languages#FF-Encoded-Int]]*|Count|Number of Languages|
-|*[[FFString\|CSTL Scene Languages#FF-Encoded-String]][Count]*|Languages|Lust of language names (i.e "en", "jp", "ch")|
+|*[[FFString\|CSTL Scene Languages#FF-Encoded-String]][Count]*|Languages|List of language names (i.e "en", "jp", "ch")|
 
 
 ## Message Table
