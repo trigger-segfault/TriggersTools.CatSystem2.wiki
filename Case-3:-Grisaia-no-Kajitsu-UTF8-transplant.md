@@ -109,7 +109,7 @@ These are almost guaranteed to break things (or crash on startup) if missing.
 
 **Includes:** `config.int`, `font.int`, `*.xml`, `*.csv`, `*.ttf`
 
-All .csv (nanetable.csv) and .xml Giles should be re-encoded as UTF-8. For XML, remember to change the encoding attribute in the XML DOCTYPE `<?xml version="1.0" encoding="UTF-8"?>`
+All .csv (nametable.csv) and .xml Giles should be re-encoded as UTF-8. For XML, remember to change the encoding attribute in the XML DOCTYPE `<?xml version="1.0" encoding="UTF-8"?>`
 
 ### Startup.xml (and Master)
 
