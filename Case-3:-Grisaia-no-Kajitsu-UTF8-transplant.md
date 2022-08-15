@@ -115,7 +115,7 @@ All .csv (nametable.csv) and .xml Giles should be re-encoded as UTF-8. For XML, 
 
 Add languages grouping as seen in Nekopara Vol.3 `startup.xml`.
 
-DO NOT add $0000-0000$ style localization strings to game titles without adding support for such in FES scripts. Only keybind names can probably be safely changed.
+DO NOT add `$0000-0000$` style localization strings to game titles without adding support for such in FES scripts. Only keybind names can probably be safely changed.
 
 Optionally add `font.int` INT archives to INTS. Only if needed by FES strings.
 
