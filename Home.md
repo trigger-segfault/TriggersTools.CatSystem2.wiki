@@ -58,6 +58,7 @@ This is a list of all games that have been involved in testing of the CatSystem 
 * **[trigger-segfault/GrisaiaExtractor](https://github.com/trigger-segfault/GrisaiaExtractor)**
 * **[trigger-segfault/GrisaiaSpriteViewer](https://github.com/trigger-segfault/GrisaiaSpriteViewer)**
 * **[trigger-segfault/catsystem-py](https://github.com/trigger-segfault/catsystem-py)** - development from TriggersTools.CatSystem2 has migrated here
+* **[kokseen1/FelineSystem2](https://github.com/kokseen1/FelineSystem2)** - Open source CatSystem 2 engine
 * **[Dodder's Kamikaze tools](http://www.doddlercon.com/main/?p=120)** - Localization tools
 * **[Dodder's Hacking the Grisaia](http://www.doddlercon.com/main/?p=171)** - Localization tools
 * **[asmodean's exkifint & hgx2bmp](http://asmodean.reverse.net/pages/exkifint.html)**
